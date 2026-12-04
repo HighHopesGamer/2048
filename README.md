@@ -1,4 +1,4 @@
-# 2048 (No Ads)
+# 2048 Paper
 
 Minimalistyczna gra 2048 na iPhone'a, wzorowana na papierze i kolorowych czytnikach e-ink: stonowane pastelowe kolory, lekkie zaokrąglone czcionki i nic zbędnego na ekranie. Bez reklam, bez kont, bez zbierania danych, działa całkowicie offline.
 

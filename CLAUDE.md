@@ -71,7 +71,7 @@ Minimalistyczna gra na iPhone'a na zasadach klasycznej gry **2048**: pastelowe k
 
 ## Nazwa – uwaga na App Store
 
-**Ustalona nazwa w App Store: „2048 (No Ads)”** (pod ikoną: `2048`). Ryzyko odrzucenia za wytyczną 4.3 zostało omówione z użytkownikiem; w razie odrzucenia wrócić do nazwy z wyróżnikiem.
+**Ustalona nazwa w App Store: „2048 Paper”** (pod ikoną: `2048`), podtytuł z informacją o braku reklam: EN „No ads. Calm number puzzle”, PL „Bez reklam. Spokojna zagadka”. Nazwa „2048 (No Ads)” była już zajęta w App Store. Rekord w App Store Connect: Apple ID 6843111267.
 
 App Store ma bardzo dużo klonów 2048, a Apple odrzuca kopie bez wyróżnika (wytyczna 4.3 „Spam”). Nazwa w App Store nie może brzmieć po prostu „2048”. Zaproponuj użytkownikowi kilka krótkich, minimalistycznych nazw z wyróżnikiem; wyróżnikami aplikacji są: minimalistyczny pastelowy wygląd, tryb ciemny z wyborem, brak reklam, działanie offline, zapis gry.
 
