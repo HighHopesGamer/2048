@@ -37,7 +37,7 @@ Minimalistyczna gra na iPhone'a na zasadach klasycznej gry **2048**: pastelowe k
 - **Rekord** (najlepszy wynik) zapisywany lokalnie na urządzeniu i aktualizowany na bieżąco.
 - Stan rozgrywki zapisuje się automatycznie (Codable) – po zamknięciu i ponownym otwarciu aplikacji gra trwa dalej.
 - Przycisk „Nowa gra” (z potwierdzeniem, jeśli trwa gra z wynikiem > 0).
-- Opcjonalnie (ustal z użytkownikiem): cofnięcie ostatniego ruchu (jeden krok).
+- **Bez cofania ruchu** (decyzja użytkownika).
 
 ## Architektura
 
