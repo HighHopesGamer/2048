@@ -1,0 +1,30 @@
+/* E-ink paper look shared by all pages; follows the system light/dark setting. */
+:root {
+  --paper: #F2EEE5; --card: #E7E1D5; --ink: #4E4840; --ink2: #857D70; --accent: #76508F;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #1E1D1B; --card: #34322E; --ink: #E4DED2; --ink2: #8F897E; --accent: #B79AD3; }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font: 17px/1.6 ui-rounded, "SF Pro Rounded", -apple-system, system-ui, sans-serif;
+}
+main { max-width: 680px; margin: 0 auto; padding: 48px 24px 64px; }
+header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 32px; }
+.logo {
+  display: inline-grid; place-items: center; width: 56px; height: 56px; border-radius: 14px;
+  background: #76508F; color: #F7F0FF; font-weight: 600; font-size: 17px;
+}
+nav.lang a { color: var(--ink2); text-decoration: none; margin-left: 12px; font-size: 15px; }
+nav.lang a:hover { color: var(--ink); }
+h1 { font-weight: 600; font-size: 32px; margin: 0 0 4px; }
+h2 { font-weight: 600; font-size: 20px; margin: 32px 0 8px; }
+p, li { margin: 0 0 12px; }
+.muted { color: var(--ink2); font-size: 15px; }
+a { color: var(--accent); }
+section + section { margin-top: 56px; padding-top: 40px; border-top: 1px solid var(--card); }
+.card { background: var(--card); border-radius: 16px; padding: 20px 24px; margin: 16px 0; }
+.links a { display: inline-block; margin-right: 20px; }
+footer { margin-top: 56px; color: var(--ink2); font-size: 14px; }

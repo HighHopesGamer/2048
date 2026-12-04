@@ -141,6 +141,16 @@
         }
       }
     },
+    "Privacy Policy": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Polityka prywatności"
+          }
+        }
+      }
+    },
     "Score": {
       "localizations": {
         "pl": {

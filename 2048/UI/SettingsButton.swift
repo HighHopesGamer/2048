@@ -64,6 +64,27 @@ private struct SettingsPopover: View {
                     .accessibilityAddTraits(appearance == mode ? .isSelected : [])
                 }
             }
+
+            Divider()
+                .padding(.horizontal, 6)
+
+            Link(destination: AppLinks.privacyPolicy) {
+                HStack(spacing: 12) {
+                    Image(systemName: "hand.raised")
+                        .frame(width: 22)
+                    Text("Privacy Policy")
+                    Spacer(minLength: 16)
+                    Image(systemName: "arrow.up.right")
+                        .font(.system(.footnote, weight: .semibold))
+                        .foregroundStyle(Theme.inkSecondary)
+                }
+                .font(.system(.body, design: .rounded))
+                .foregroundStyle(Theme.ink)
+                .padding(.horizontal, 10)
+                .padding(.vertical, 9)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
         }
         .padding(12)
         .frame(minWidth: 220)

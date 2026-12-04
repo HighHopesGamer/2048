@@ -65,7 +65,7 @@ Minimalistyczna gra na iPhone'a na zasadach klasycznej gry **2048**: pastelowe k
 
 ## Pliki publikacyjne (przed wysyłką do App Store)
 
-- `docs/` z polityką prywatności (`privacy.html`) i stroną wsparcia (`support.html`) – PL + EN, publikowane przez GitHub Pages (repozytorium publiczne, Pages z gałęzi `main`, folder `/docs`). Adres: `https://highhopesgamer.github.io/<nazwa-repo>/`.
+- `docs/` z polityką prywatności (`privacy.html`) i stroną wsparcia (`support.html`) – PL + EN, publikowane przez GitHub Pages (repozytorium publiczne, Pages z gałęzi `main`, folder `/docs`). Adres: `https://highhopesgamer.github.io/2048/` (repozytorium `HighHopesGamer/2048`; przy innej nazwie zmień `AppLinks.website` i linki w `docs/` oraz README).
 - Link „Polityka prywatności” w aplikacji (np. w pop-upie ustawień).
 - README po polsku: opis gry, zasady, wymagania, struktura projektu.
 
