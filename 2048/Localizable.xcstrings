@@ -1,6 +1,26 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "Appearance": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wygląd"
+          }
+        }
+      }
+    },
+    "Automatic": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automatyczny"
+          }
+        }
+      }
+    },
     "Best": {
       "localizations": {
         "pl": {
@@ -31,6 +51,16 @@
         }
       }
     },
+    "Dark": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ciemny"
+          }
+        }
+      }
+    },
     "Game over": {
       "localizations": {
         "pl": {
@@ -47,6 +77,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Graj dalej"
+          }
+        }
+      }
+    },
+    "Light": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jasny"
           }
         }
       }
@@ -117,6 +157,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Wynik %lld"
+          }
+        }
+      }
+    },
+    "Settings": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ustawienia"
           }
         }
       }

@@ -61,9 +61,10 @@ struct GameView: View {
                     Spacer()
                     scoreCards
                 }
-                HStack {
+                HStack(spacing: 10) {
                     Spacer()
                     newGameButton
+                    SettingsButton()
                 }
             }
             .padding(.top, 12)
@@ -82,7 +83,10 @@ struct GameView: View {
             VStack(alignment: .leading, spacing: 20) {
                 title
                 HStack(spacing: 10) { scoreCards }
-                newGameButton
+                HStack(spacing: 10) {
+                    newGameButton
+                    SettingsButton()
+                }
             }
             .padding(24)
             .frame(maxWidth: .infinity, maxHeight: .infinity)

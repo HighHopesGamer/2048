@@ -1,0 +1,71 @@
+import SwiftUI
+
+/// Small gear button that opens a translucent settings popover.
+struct SettingsButton: View {
+    @State private var isPresented = false
+
+    var body: some View {
+        Button {
+            isPresented = true
+        } label: {
+            Image(systemName: "gearshape")
+                .font(.system(size: 17, weight: .medium))
+                .foregroundStyle(Theme.ink)
+                .frame(width: 38, height: 38)
+                .background(Theme.card, in: Circle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(Text("Settings"))
+        .popover(isPresented: $isPresented, arrowEdge: .top) {
+            SettingsPopover()
+                .presentationCompactAdaptation(.popover)
+                .presentationBackground(.ultraThinMaterial)
+        }
+    }
+}
+
+private struct SettingsPopover: View {
+    @AppStorage(AppearanceMode.storageKey) private var appearance: AppearanceMode = .automatic
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("Appearance")
+                .textCase(.uppercase)
+                .font(.system(.caption2, design: .rounded, weight: .medium))
+                .tracking(1)
+                .foregroundStyle(Theme.inkSecondary)
+                .padding(.horizontal, 6)
+
+            VStack(spacing: 2) {
+                ForEach(AppearanceMode.allCases) { mode in
+                    Button {
+                        appearance = mode
+                    } label: {
+                        HStack(spacing: 12) {
+                            Image(systemName: mode.symbolName)
+                                .frame(width: 22)
+                            Text(mode.title)
+                            Spacer(minLength: 16)
+                            Image(systemName: "checkmark")
+                                .font(.system(.footnote, weight: .semibold))
+                                .opacity(appearance == mode ? 1 : 0)
+                        }
+                        .font(.system(.body, design: .rounded))
+                        .foregroundStyle(Theme.ink)
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 9)
+                        .background(
+                            appearance == mode ? Theme.card.opacity(0.7) : .clear,
+                            in: RoundedRectangle(cornerRadius: 10, style: .continuous)
+                        )
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityAddTraits(appearance == mode ? .isSelected : [])
+                }
+            }
+        }
+        .padding(12)
+        .frame(minWidth: 220)
+    }
+}
