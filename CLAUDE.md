@@ -60,6 +60,7 @@ Minimalistyczna gra na iPhone'a na zasadach klasycznej gry **2048**: pastelowe k
   - jeśli powstanie widget – ustawienie trybu i rekord współdzielone przez **App Group** `group.com.bartoszholecko.gra2048`, a widget respektuje tryb wybrany w aplikacji.
 - Animacje: płynne przesunięcie kafelków, delikatne „pulsnięcie” przy łączeniu, pojawianie się nowego kafelka (skala od 0). Krótkie (ok. 0,1–0,15 s), żeby gra była responsywna.
 - Haptyka: lekka przy ruchu, wyraźniejsza przy łączeniu dużych kafelków; mocna przy wygranej/końcu gry.
+- **iPhone Duo (składany):** na szerokim ekranie (szerokość > 1,2 × wysokość) układ obok siebie – tytuł, wynik i przycisk na lewej połowie, plansza na prawej, żeby nie leżała na zgięciu. Na zewnętrznym ekranie zwykły układ pionowy. Sprawdzaj w symulatorze `iPhone Duo` w stanach zamkniętym, półotwartym i otwartym.
 - Dostępność: Dynamic Type dla tekstów poza kafelkami, etykiety VoiceOver (np. „Wynik 1234”), wystarczający kontrast w obu trybach.
 
 ## Pliki publikacyjne (przed wysyłką do App Store)
