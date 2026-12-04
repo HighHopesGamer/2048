@@ -52,7 +52,7 @@ Minimalistyczna gra na iPhone'a na zasadach klasycznej gry **2048**: pastelowe k
 - Czcionki: systemowe, zaokrąglone i lekkie (`.system(design: .rounded)`, wagi light/regular/semibold), liczby z `monospacedDigit()`.
 - U góry: dwie małe karty „WYNIK” i „REKORD” (etykieta drobnymi wersalikami, wartość większa), obok/pod nimi przycisk „Nowa gra” i ikona ustawień.
 - **Styl e-ink:** tło przypominające papier z delikatną fakturą (subtelne ziarno, nie nachalne), stonowane, matowe kolory jak na kolorowym czytniku e-ink.
-- **Kolory kafelków** rosną intensywnością z wartością: 2 i 4 – delikatne zielenie, potem pastelowy żółty, ochra, brzoskwinia, a wyższe wartości coraz bardziej „agresywne” – czerwień, karmin, śliwka, fiolet (2048 i wyżej). Czytelny kontrast liczby z tłem. Puste pola – subtelnie odcięte od tła planszy.
+- **Kolory kafelków** rosną intensywnością z wartością: 2 i 4 – delikatne zielenie, potem pastelowy żółty, ochra, brzoskwinia, a wyższe wartości coraz bardziej „agresywne” – czerwień, karmin, śliwka, fiolet (2048), głęboki indygo-fiolet (4096), a **8192 i wyżej – czarny kafelek** (w trybie ciemnym prawie czarny z delikatną jaśniejszą obwódką, żeby odcinał się od tła). Czytelny kontrast liczby z tłem. Puste pola – subtelnie odcięte od tła planszy.
 - **Tryb jasny i ciemny (standard użytkownika):**
   - osobna, gustowna, pastelowa paleta dla obu trybów (`Theme` z wariantami `dark:`),
   - mały przycisk z ikoną zębatki w prawym górnym rogu otwiera mały, półprzezroczysty pop-up (`.popover` + `.presentationCompactAdaptation(.popover)` + `.presentationBackground(.ultraThinMaterial)`) z wyborem **Automatyczny / Jasny / Ciemny**, domyślnie **Automatyczny**, wybór zapamiętany na stałe,
@@ -69,6 +69,8 @@ Minimalistyczna gra na iPhone'a na zasadach klasycznej gry **2048**: pastelowe k
 - README po polsku: opis gry, zasady, wymagania, struktura projektu.
 
 ## Nazwa – uwaga na App Store
+
+**Ustalona nazwa w App Store: „2048 (No Ads)”** (pod ikoną: `2048`). Ryzyko odrzucenia za wytyczną 4.3 zostało omówione z użytkownikiem; w razie odrzucenia wrócić do nazwy z wyróżnikiem.
 
 App Store ma bardzo dużo klonów 2048, a Apple odrzuca kopie bez wyróżnika (wytyczna 4.3 „Spam”). Nazwa w App Store nie może brzmieć po prostu „2048”. Zaproponuj użytkownikowi kilka krótkich, minimalistycznych nazw z wyróżnikiem; wyróżnikami aplikacji są: minimalistyczny pastelowy wygląd, tryb ciemny z wyborem, brak reklam, działanie offline, zapis gry.
 
