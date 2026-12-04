@@ -59,11 +59,11 @@ W konfiguracji Debug można uruchomić gotowe plansze demonstracyjne argumentami
     AppearanceMode.swift      tryb Automatyczny / Jasny / Ciemny
     AppLinks.swift            adresy stron internetowych aplikacji
     Haptics.swift             haptyka
-  Assets.xcassets             ikona (jasna, ciemna, tinted)
+  Assets.xcassets             ikona „papierowa” (jasna, ciemna, tinted)
   Localizable.xcstrings       tłumaczenia EN/PL
 2048Tests/                    testy jednostkowe (Swift Testing)
 docs/                         strona, wsparcie i polityka prywatności (GitHub Pages)
-tools/IconGenerator.swift     generator ikony: swift tools/IconGenerator.swift <katalog> [tile|board|ink]
+tools/IconGenerator.swift     generator ikony: swift tools/IconGenerator.swift <katalog> [paper|tile|board|ink]
 ```
 
 ## Pochodzenie i podziękowania

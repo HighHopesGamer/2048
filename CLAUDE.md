@@ -20,7 +20,7 @@ Minimalistyczna gra na iPhone'a na zasadach klasycznej gry **2048**: pastelowe k
 - `IPHONEOS_DEPLOYMENT_TARGET`: `26.0`.
 - Tylko iPhone: `SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"`, `TARGETED_DEVICE_FAMILY = "1"`, `SDKROOT = "iphoneos"`.
 - Tylko pion: `INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait"`.
-- `INFOPLIST_KEY_CFBundleDisplayName`: nazwa pod ikoną – na start `2048`; docelową ustalimy z użytkownikiem (patrz sekcja *Nazwa*), zapisaną małymi literami.
+- `INFOPLIST_KEY_CFBundleDisplayName`: `2048 Paper` (nazwa pod ikoną, patrz sekcja *Nazwa*).
 - `INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO`, `INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.puzzle-games"`.
 - `MARKETING_VERSION = 1.0`, `CURRENT_PROJECT_VERSION = 1`.
 - Podpisywanie automatyczne, Team użytkownika (płatne konto Apple Developer) – Team ustawia użytkownik w Xcode, nie zmieniaj `DEVELOPMENT_TEAM`, jeśli już jest ustawiony.
@@ -71,7 +71,7 @@ Minimalistyczna gra na iPhone'a na zasadach klasycznej gry **2048**: pastelowe k
 
 ## Nazwa – uwaga na App Store
 
-**Ustalona nazwa w App Store: „2048 Paper”** (pod ikoną: `2048`), podtytuł z informacją o braku reklam: EN „No ads. Calm number puzzle”, PL „Bez reklam. Spokojna zagadka”. Nazwa „2048 (No Ads)” była już zajęta w App Store. Rekord w App Store Connect: Apple ID 6843111267.
+**Ustalona nazwa w App Store: „2048 Paper”** (pod ikoną i w tytule aplikacji: `2048 Paper`; na samej ikonie tylko „2048”), podtytuł z informacją o braku reklam: EN „No ads. Calm number puzzle”, PL „Bez reklam. Spokojna zagadka”. Nazwa „2048 (No Ads)” była już zajęta w App Store. Rekord w App Store Connect: Apple ID 6843111267.
 
 App Store ma bardzo dużo klonów 2048, a Apple odrzuca kopie bez wyróżnika (wytyczna 4.3 „Spam”). Nazwa w App Store nie może brzmieć po prostu „2048”. Zaproponuj użytkownikowi kilka krótkich, minimalistycznych nazw z wyróżnikiem; wyróżnikami aplikacji są: minimalistyczny pastelowy wygląd, tryb ciemny z wyborem, brak reklam, działanie offline, zapis gry.
 
@@ -89,6 +89,6 @@ App Store ma bardzo dużo klonów 2048, a Apple odrzuca kopie bez wyróżnika (w
 2. Ekran gry: plansza, gesty, wynik i rekord, nowa gra, zapis stanu.
 3. Animacje i haptyka.
 4. Tryb jasny/ciemny z pop-upem ustawień.
-5. Ikona aplikacji (minimalistyczna, pastelowa, np. kafelek „2048” na pastelowym tle; 1024×1024, bez przezroczystości).
+5. Ikona aplikacji: papierowa kartka z fakturą włókien i napisem „2048” drukowanym fioletowym atramentem (wariant `paper` w `tools/IconGenerator.swift`); 1024×1024, bez przezroczystości, wersje jasna/ciemna/tinted.
 6. (Opcjonalnie) widget z rekordem / ostatnim wynikiem.
 7. Strony `docs/`, link do polityki prywatności, README, wersja 1.0 – gotowe do archiwizacji.

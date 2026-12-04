@@ -99,11 +99,21 @@ struct GameView: View {
 
     // MARK: - Pieces
 
+    /// App title: a large "2048" with a small, letter-spaced "PAPER" underneath.
     private var title: some View {
-        Text(verbatim: "2048")
-            .font(.system(size: 44, weight: .semibold, design: .rounded))
-            .foregroundStyle(Theme.ink)
-            .accessibilityAddTraits(.isHeader)
+        VStack(alignment: .leading, spacing: -2) {
+            Text(verbatim: "2048")
+                .font(.system(size: 44, weight: .semibold, design: .rounded))
+                .foregroundStyle(Theme.ink)
+            Text(verbatim: "PAPER")
+                .font(.system(size: 13, weight: .medium, design: .rounded))
+                .tracking(6)
+                .foregroundStyle(Theme.inkSecondary)
+                .padding(.leading, 3)
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text(verbatim: "2048 Paper"))
+        .accessibilityAddTraits(.isHeader)
     }
 
     @ViewBuilder

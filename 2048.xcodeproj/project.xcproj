@@ -41,7 +41,7 @@
         "DEVELOPMENT_TEAM": "Z7B7S6F975",
         "ENABLE_PREVIEWS": "YES",
         "GENERATE_INFOPLIST_FILE": "YES",
-        "INFOPLIST_KEY_CFBundleDisplayName": "2048",
+        "INFOPLIST_KEY_CFBundleDisplayName": "2048 Paper",
         "INFOPLIST_KEY_ITSAppUsesNonExemptEncryption": "NO",
         "INFOPLIST_KEY_LSApplicationCategoryType": "public.app-category.puzzle-games",
         "INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]": "YES",
