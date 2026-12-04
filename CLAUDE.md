@@ -1,6 +1,8 @@
 # CLAUDE.md – gra 2048 na iPhone'a
 
-Rozmawiaj z użytkownikiem (Bartosz) **po polsku**. Kod, nazwy w kodzie i komunikaty commitów techniczne mogą być po angielsku, ale wszystkie teksty widoczne w aplikacji są po polsku.
+Rozmawiaj z użytkownikiem (Bartosz) **po polsku**. Kod, nazwy w kodzie i **komentarze w kodzie są po angielsku** (komunikaty commitów mogą być po polsku).
+
+**Języki aplikacji: angielski i polski**, wybierane automatycznie według języka systemu (String Catalog `Localizable.xcstrings`, język bazowy `en`, tłumaczenie `pl`). Każdy tekst widoczny w aplikacji musi mieć obie wersje.
 
 ## Cel
 
@@ -49,7 +51,8 @@ Minimalistyczna gra na iPhone'a na zasadach klasycznej gry **2048**: pastelowe k
 - Minimalizm: dużo przestrzeni, zaokrąglone kafelki, delikatne cienie albo bez cieni, brak zbędnych ozdobników.
 - Czcionki: systemowe, zaokrąglone i lekkie (`.system(design: .rounded)`, wagi light/regular/semibold), liczby z `monospacedDigit()`.
 - U góry: dwie małe karty „WYNIK” i „REKORD” (etykieta drobnymi wersalikami, wartość większa), obok/pod nimi przycisk „Nowa gra” i ikona ustawień.
-- **Pastelowe kolory kafelków** rosnące odcieniem z wartością (2, 4, 8 … 2048 i wyżej) – spójna paleta, czytelny kontrast liczby z tłem. Puste pola – subtelnie odcięte od tła planszy.
+- **Styl e-ink:** tło przypominające papier z delikatną fakturą (subtelne ziarno, nie nachalne), stonowane, matowe kolory jak na kolorowym czytniku e-ink.
+- **Kolory kafelków** rosną intensywnością z wartością: 2 i 4 – delikatne zielenie, potem pastelowy żółty, ochra, brzoskwinia, a wyższe wartości coraz bardziej „agresywne” – czerwień, karmin, śliwka, fiolet (2048 i wyżej). Czytelny kontrast liczby z tłem. Puste pola – subtelnie odcięte od tła planszy.
 - **Tryb jasny i ciemny (standard użytkownika):**
   - osobna, gustowna, pastelowa paleta dla obu trybów (`Theme` z wariantami `dark:`),
   - mały przycisk z ikoną zębatki w prawym górnym rogu otwiera mały, półprzezroczysty pop-up (`.popover` + `.presentationCompactAdaptation(.popover)` + `.presentationBackground(.ultraThinMaterial)`) z wyborem **Automatyczny / Jasny / Ciemny**, domyślnie **Automatyczny**, wybór zapamiętany na stałe,

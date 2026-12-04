@@ -2,9 +2,9 @@ import Foundation
 import Testing
 @testable import _048
 
-@Suite("Ruch i łączenie kafelków")
+@Suite("Moving and merging tiles")
 struct BoardMoveTests {
-    /// Ruch w lewo jednego wiersza (pozostałe puste).
+    /// Moves a single row left (other rows empty).
     private func left(_ row: [Int]) -> (values: [Int], score: Int, moved: Bool) {
         let empty = [0, 0, 0, 0]
         let board = Board(values: [row, empty, empty, empty])
@@ -12,34 +12,34 @@ struct BoardMoveTests {
         return (result.board.values[0], result.scoreGained, result.moved)
     }
 
-    @Test("2 2 2 2 w lewo → 4 4 _ _")
+    @Test("2 2 2 2 left → 4 4 _ _")
     func fourEqual() {
         let r = left([2, 2, 2, 2])
         #expect(r.values == [4, 4, 0, 0])
         #expect(r.score == 8)
     }
 
-    @Test("2 2 4 _ w lewo → 4 4 _ _ (każdy kafelek łączy się najwyżej raz)")
+    @Test("2 2 4 _ left → 4 4 _ _ (each tile merges at most once)")
     func noDoubleMerge() {
         let r = left([2, 2, 4, 0])
         #expect(r.values == [4, 4, 0, 0])
         #expect(r.score == 4)
     }
 
-    @Test("2 2 2 _ w lewo → 4 2 _ _ (łączenie od strony ruchu)")
+    @Test("2 2 2 _ left → 4 2 _ _ (merging starts at the move side)")
     func mergeFromMoveSide() {
         let r = left([2, 2, 2, 0])
         #expect(r.values == [4, 2, 0, 0])
     }
 
-    @Test("_ 2 2 2 w prawo → _ _ 2 4")
+    @Test("_ 2 2 2 right → _ _ 2 4")
     func mergeFromMoveSideRight() {
         let empty = [0, 0, 0, 0]
         let board = Board(values: [[0, 2, 2, 2], empty, empty, empty])
         #expect(board.moved(.right).board.values[0] == [0, 0, 2, 4])
     }
 
-    @Test("Przesunięcie bez łączenia")
+    @Test("Slide without merging")
     func slideOnly() {
         let r = left([0, 2, 0, 4])
         #expect(r.values == [2, 4, 0, 0])
@@ -47,26 +47,26 @@ struct BoardMoveTests {
         #expect(r.moved)
     }
 
-    @Test("Łączenie przez puste pola: 2 _ _ 2 → 4 _ _ _")
+    @Test("Merging across gaps: 2 _ _ 2 → 4 _ _ _")
     func mergeAcrossGaps() {
         #expect(left([2, 0, 0, 2]).values == [4, 0, 0, 0])
     }
 
-    @Test("4 4 8 8 w lewo → 8 16 _ _")
+    @Test("4 4 8 8 left → 8 16 _ _")
     func twoPairs() {
         let r = left([4, 4, 8, 8])
         #expect(r.values == [8, 16, 0, 0])
         #expect(r.score == 24)
     }
 
-    @Test("Ruch, który nic nie zmienia, nie jest ruchem")
+    @Test("A move that changes nothing is not a move")
     func noChange() {
         let r = left([2, 4, 8, 16])
         #expect(!r.moved)
         #expect(r.values == [2, 4, 8, 16])
     }
 
-    @Test("Ruch w górę i w dół działa na kolumnach")
+    @Test("Up and down moves work on columns")
     func verticalMoves() {
         let board = Board(values: [
             [2, 0, 0, 0],
@@ -78,7 +78,7 @@ struct BoardMoveTests {
         #expect(board.moved(.down).board.values.map { $0[0] } == [0, 0, 4, 4])
     }
 
-    @Test("Połączony kafelek zachowuje id kafelka bliższego krawędzi")
+    @Test("A merged tile keeps the id of the tile closer to the edge")
     func stableIDs() {
         let board = Board(values: [[2, 2, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]])
         let leading = board[Position(row: 0, column: 0)]!
@@ -89,7 +89,7 @@ struct BoardMoveTests {
         #expect(result.consumedTiles == [ConsumedTile(tile: trailing, target: Position(row: 0, column: 0))])
     }
 
-    @Test("Przesunięty kafelek zachowuje id")
+    @Test("A slid tile keeps its id")
     func slidIDs() {
         let board = Board(values: [[0, 0, 0, 8], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]])
         let tile = board[Position(row: 0, column: 3)]!
@@ -97,9 +97,9 @@ struct BoardMoveTests {
     }
 }
 
-@Suite("Stan gry")
+@Suite("Game state")
 struct GameModelTests {
-    @Test("Nowa gra ma dwa kafelki o wartości 2 lub 4")
+    @Test("A new game has two tiles worth 2 or 4")
     func newGame() {
         var rng = SeededGenerator(seed: 1)
         let game = GameModel(using: &rng)
@@ -108,7 +108,7 @@ struct GameModelTests {
         #expect(game.score == 0)
     }
 
-    @Test("Ruch bez zmian nie dodaje kafelka ani punktów")
+    @Test("A no-op move adds no tile and no points")
     func noTileAfterEmptyMove() {
         var rng = SeededGenerator(seed: 2)
         var game = GameModel(board: Board(values: [
@@ -122,7 +122,7 @@ struct GameModelTests {
         #expect(game == before)
     }
 
-    @Test("Ruch ze zmianą dodaje dokładnie jeden kafelek i nalicza punkty")
+    @Test("A changing move adds exactly one tile and scores points")
     func spawnAfterMove() {
         var rng = SeededGenerator(seed: 3)
         var game = GameModel(board: Board(values: [
@@ -138,7 +138,7 @@ struct GameModelTests {
         #expect(outcome?.spawned != nil)
     }
 
-    @Test("Nowe kafelki: ok. 90% dwójek i 10% czwórek")
+    @Test("New tiles: about 90% twos and 10% fours")
     func spawnDistribution() {
         var rng = SeededGenerator(seed: 42)
         var fours = 0
@@ -151,7 +151,7 @@ struct GameModelTests {
         #expect(ratio > 0.08 && ratio < 0.12)
     }
 
-    @Test("Osiągnięcie 2048 to wygrana, a „Graj dalej” pozwala kontynuować")
+    @Test("Reaching 2048 wins, and Keep playing continues the game")
     func win() {
         var rng = SeededGenerator(seed: 4)
         var game = GameModel(board: Board(values: [
@@ -172,7 +172,7 @@ struct GameModelTests {
         #expect(next?.justWon != true)
     }
 
-    @Test("Koniec gry: pełna plansza bez możliwych połączeń")
+    @Test("Game over: full board with no possible merges")
     func gameOver() {
         let full = GameModel(board: Board(values: [
             [2, 4, 2, 4],
@@ -194,9 +194,9 @@ struct GameModelTests {
         #expect(!fullButMergeable.isGameOver)
     }
 
-    @Test("Ruch kończący grę jest zgłaszany")
+    @Test("A move that ends the game is reported")
     func moveIntoGameOver() {
-        // Po ruchu w lewo 2 2 łączą się w 4, a jedyne wolne pole zajmuje nowy kafelek.
+        // Moving left merges 2 2 into 4, and the new tile fills the only empty cell.
         var rng = SeededGenerator(seed: 5)
         var game = GameModel(board: Board(values: [
             [4, 8, 16, 32],
@@ -205,15 +205,15 @@ struct GameModelTests {
             [64, 128, 2, 2],
         ]))
         let outcome = game.move(.left, using: &rng)
-        // Wiersz 4: 64 128 4 _ → nowy kafelek (2 lub 4) na ostatnim polu.
+        // Row 4: 64 128 4 _ → the new tile (2 or 4) lands in the last cell.
         #expect(game.board.emptyPositions.isEmpty)
         let last = game.board.values[3]
-        let expectedOver = last[3] != 4 // jeśli wypadła 4, to 4 4 da się połączyć
+        let expectedOver = last[3] != 4 // if a 4 spawned, 4 4 can still merge
         #expect(outcome?.isGameOver == expectedOver)
         #expect(game.isGameOver == expectedOver)
     }
 
-    @Test("Stan gry da się zapisać i odczytać (Codable)")
+    @Test("Game state round-trips through Codable")
     func codable() throws {
         var rng = SeededGenerator(seed: 6)
         var game = GameModel(using: &rng)
@@ -224,7 +224,7 @@ struct GameModelTests {
         #expect(decoded == game)
     }
 
-    @Test("Generator z ziarnem jest deterministyczny")
+    @Test("The seeded generator is deterministic")
     func deterministic() {
         var a = SeededGenerator(seed: 7)
         var b = SeededGenerator(seed: 7)

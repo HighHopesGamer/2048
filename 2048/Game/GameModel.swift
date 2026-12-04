@@ -1,31 +1,31 @@
 import Foundation
 
-/// Co się wydarzyło w ruchu, który zmienił planszę.
+/// What happened in a move that changed the board.
 nonisolated struct MoveOutcome: Sendable {
     var scoreGained: Int
     var mergedTileIDs: Set<Int>
     var consumedTiles: [ConsumedTile]
     var spawned: (tile: Tile, position: Position)?
-    /// Najwyższa wartość powstała z połączenia w tym ruchu (0, gdy nic się nie połączyło).
+    /// Highest value created by a merge in this move (0 when nothing merged).
     var highestMerge: Int
-    /// Czy w tym ruchu po raz pierwszy osiągnięto 2048.
+    /// Whether 2048 was reached for the first time in this move.
     var justWon: Bool
-    /// Czy po tym ruchu nie ma już żadnego możliwego ruchu.
+    /// Whether no moves are left after this one.
     var isGameOver: Bool
 }
 
-/// Stan rozgrywki – czysta logika, bez SwiftUI. Zapisywany przez `Codable`.
+/// Game state: pure logic, no SwiftUI. Persisted via `Codable`.
 nonisolated struct GameModel: Codable, Hashable, Sendable {
     static let winningValue = 2048
 
     private(set) var board: Board
     private(set) var score: Int
-    /// Czy na planszy pojawiło się już 2048.
+    /// Whether 2048 has appeared on the board.
     private(set) var hasWon: Bool
-    /// Czy gracz po wygranej wybrał „Graj dalej”.
+    /// Whether the player chose "Keep playing" after winning.
     private(set) var keepPlaying: Bool
 
-    /// Nowa gra: pusta plansza z dwoma losowymi kafelkami.
+    /// New game: an empty board with two random tiles.
     init<G: RandomNumberGenerator>(size: Int = Board.defaultSize, using generator: inout G) {
         var board = Board(size: size)
         board.spawnRandomTile(using: &generator)
@@ -33,7 +33,7 @@ nonisolated struct GameModel: Codable, Hashable, Sendable {
         self.init(board: board)
     }
 
-    /// Gra z podaną planszą (np. w testach).
+    /// A game with the given board (e.g. in tests).
     init(board: Board, score: Int = 0, keepPlaying: Bool = false) {
         self.board = board
         self.score = score
@@ -43,14 +43,14 @@ nonisolated struct GameModel: Codable, Hashable, Sendable {
 
     var isGameOver: Bool { !board.canMove }
 
-    /// Czy pokazać komunikat o wygranej (wygrana i gracz jeszcze nie wybrał „Graj dalej”).
+    /// Whether to show the win message (won and the player has not chosen "Keep playing" yet).
     var showsWinMessage: Bool { hasWon && !keepPlaying }
 
     mutating func continuePlaying() {
         keepPlaying = true
     }
 
-    /// Wykonuje ruch. Gdy ruch niczego nie zmienia – zwraca `nil` i nie dodaje kafelka.
+    /// Performs a move. If nothing changes, returns `nil` and adds no tile.
     @discardableResult
     mutating func move<G: RandomNumberGenerator>(_ direction: Direction, using generator: inout G) -> MoveOutcome? {
         let result = board.moved(direction)
@@ -78,7 +78,7 @@ nonisolated struct GameModel: Codable, Hashable, Sendable {
     }
 }
 
-/// Prosty, deterministyczny generator (SplitMix64) – do testów i odtwarzalnych rozgrywek.
+/// A simple deterministic generator (SplitMix64) for tests and reproducible games.
 nonisolated struct SeededGenerator: RandomNumberGenerator, Sendable {
     private var state: UInt64
 
