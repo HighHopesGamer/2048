@@ -21,6 +21,14 @@ struct SettingsButton: View {
                 .presentationCompactAdaptation(.popover)
                 .presentationBackground(.ultraThinMaterial)
         }
+        #if DEBUG
+        // `-demoSettings` opens the popover at launch, for App Store screenshots.
+        .task {
+            guard ProcessInfo.processInfo.arguments.contains("-demoSettings") else { return }
+            try? await Task.sleep(for: .milliseconds(600))
+            isPresented = true
+        }
+        #endif
     }
 }
 
