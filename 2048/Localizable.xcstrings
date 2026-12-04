@@ -21,6 +21,16 @@
         }
       }
     },
+    "Based on 2048 by Gabriele Cirulli.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Na podstawie gry 2048 Gabriele Cirulliego."
+          }
+        }
+      }
+    },
     "Best": {
       "localizations": {
         "pl": {

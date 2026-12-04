@@ -66,6 +66,10 @@ docs/                         strona, wsparcie i polityka prywatności (GitHub P
 tools/IconGenerator.swift     generator ikony: swift tools/IconGenerator.swift <katalog> [tile|board|ink]
 ```
 
+## Pochodzenie i podziękowania
+
+Zasady gry pochodzą z [2048](https://github.com/gabrielecirulli/2048) autorstwa Gabriele Cirulliego (2014, kod na licencji MIT), która z kolei była inspirowana grami *1024* (Veewo Studio) i *Threes!* (Sirvo). Ta aplikacja jest niezależną implementacją napisaną od zera w Swifcie – nie zawiera kodu ani grafik oryginału i nie jest powiązana z jego autorami. Dziękujemy za świetną łamigłówkę!
+
 ## Prywatność
 
 Aplikacja nie zbiera żadnych danych. Rekord, bieżąca gra i ustawienie wyglądu są przechowywane wyłącznie na urządzeniu. Szczegóły: [polityka prywatności](https://highhopesgamer.github.io/2048/privacy.html).

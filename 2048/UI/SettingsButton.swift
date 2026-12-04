@@ -85,6 +85,14 @@ private struct SettingsPopover: View {
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
+
+            // Credit to the original game; this app is an independent implementation.
+            Text("Based on 2048 by Gabriele Cirulli.")
+                .font(.system(.caption2, design: .rounded))
+                .foregroundStyle(Theme.inkSecondary)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.horizontal, 6)
+                .padding(.top, 2)
         }
         .padding(12)
         .frame(minWidth: 220)
