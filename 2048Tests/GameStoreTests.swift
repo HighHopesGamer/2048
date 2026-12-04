@@ -43,4 +43,24 @@ struct GameStoreTests {
         #expect(store.bestScore == 4)
         #expect(store.loadGame() == model.game)
     }
+
+    @Test("A merge exposes the absorbed tile and a merge token for animation")
+    func animationData() {
+        let store = makeStore()
+        store.save(GameModel(board: Board(values: [
+            [2, 2, 0, 0],
+            [0, 0, 0, 0],
+            [0, 0, 0, 0],
+            [0, 0, 0, 0],
+        ])))
+        let model = GameViewModel(store: store)
+        let leading = model.game.board[Position(row: 0, column: 0)]!
+        model.move(.left)
+        #expect(model.moveCount == 1)
+        #expect(model.ghostTiles.count == 1)
+        #expect(model.ghostTiles.first?.target == Position(row: 0, column: 0))
+        #expect(model.mergeTokens[leading.id] == 1)
+        model.clearGhostTiles()
+        #expect(model.ghostTiles.isEmpty)
+    }
 }

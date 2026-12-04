@@ -3,8 +3,27 @@ import SwiftUI
 /// The 4×4 board: empty cells underneath, tiles positioned on top by their stable IDs.
 struct BoardView: View {
     let board: Board
+    /// Tiles absorbed by the latest merges, drawn under the live tiles while they slide in.
+    var ghostTiles: [ConsumedTile] = []
+    /// Per tile ID, a token that changes whenever that tile merges (drives the pulse).
+    var mergeTokens: [Int: Int] = [:]
 
     private let spacingRatio: CGFloat = 0.03
+
+    /// One drawable tile: either live on the board or a ghost sliding into a merge.
+    private struct RenderedTile: Identifiable {
+        let id: Int
+        let value: Int
+        let position: Position
+        let isGhost: Bool
+    }
+
+    /// Live tiles and ghosts share one `ForEach`, so a tile that becomes a ghost keeps
+    /// its identity and animates from its old cell to the merge target.
+    private var renderedTiles: [RenderedTile] {
+        ghostTiles.map { RenderedTile(id: $0.tile.id, value: $0.tile.value, position: $0.target, isGhost: true) }
+            + board.tiles.map { RenderedTile(id: $0.tile.id, value: $0.tile.value, position: $0.position, isGhost: false) }
+    }
 
     var body: some View {
         GeometryReader { proxy in
@@ -23,9 +42,17 @@ struct BoardView: View {
                         .offset(offset(for: position, cell: cell, spacing: spacing))
                 }
 
-                ForEach(board.tiles, id: \.tile.id) { item in
-                    TileView(value: item.tile.value, side: cell)
+                ForEach(renderedTiles) { item in
+                    TileView(value: item.value, side: cell, mergeToken: mergeTokens[item.id] ?? 0)
                         .offset(offset(for: item.position, cell: cell, spacing: spacing))
+                        .zIndex(item.isGhost ? 0 : 1)
+                        .accessibilityHidden(item.isGhost)
+                        .transition(.asymmetric(
+                            insertion: .scale(scale: 0.1, anchor: .center)
+                                .combined(with: .opacity)
+                                .animation(.easeOut(duration: 0.12).delay(0.09)),
+                            removal: .identity
+                        ))
                 }
             }
             .frame(width: side, height: side)
@@ -45,6 +72,7 @@ struct BoardView: View {
 struct TileView: View {
     let value: Int
     let side: CGFloat
+    var mergeToken = 0
 
     var body: some View {
         RoundedRectangle(cornerRadius: side * 0.14, style: .continuous)
@@ -65,6 +93,14 @@ struct TileView: View {
                     .padding(.horizontal, side * 0.06)
             }
             .frame(width: side, height: side)
+            // A soft pulse after the slide finishes, only when this tile merged.
+            .keyframeAnimator(initialValue: 1.0, trigger: mergeToken) { content, scale in
+                content.scaleEffect(scale)
+            } keyframes: { _ in
+                LinearKeyframe(1.0, duration: 0.08)
+                CubicKeyframe(1.12, duration: 0.07)
+                CubicKeyframe(1.0, duration: 0.09)
+            }
             .accessibilityElement()
             .accessibilityLabel(Text(verbatim: "\(value)"))
     }

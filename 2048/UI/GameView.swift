@@ -3,6 +3,7 @@ import SwiftUI
 struct GameView: View {
     @State private var model = GameViewModel.launchModel()
     @State private var confirmingNewGame = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         GeometryReader { proxy in
@@ -18,9 +19,35 @@ struct GameView: View {
         .contentShape(Rectangle())
         .gesture(swipeGesture)
         .confirmationDialog("Start a new game?", isPresented: $confirmingNewGame, titleVisibility: .visible) {
-            Button("New game", role: .destructive) { model.newGame() }
+            Button("New game", role: .destructive) { startNewGame() }
         } message: {
             Text("Your current score will be lost.")
+        }
+        .onAppear { Haptics.prepare() }
+        .task(id: model.moveCount) {
+            // Drop the absorbed tiles once they have slid into their merge target.
+            guard !model.ghostTiles.isEmpty else { return }
+            try? await Task.sleep(for: .milliseconds(130))
+            var transaction = Transaction()
+            transaction.disablesAnimations = true
+            withTransaction(transaction) { model.clearGhostTiles() }
+        }
+    }
+
+    // MARK: - Actions
+
+    private func perform(_ direction: Direction) {
+        let outcome = withAnimation(reduceMotion ? nil : .easeOut(duration: 0.12)) {
+            model.move(direction)
+        }
+        if let outcome {
+            Haptics.play(for: outcome)
+        }
+    }
+
+    private func startNewGame() {
+        withAnimation(reduceMotion ? nil : .easeOut(duration: 0.15)) {
+            model.newGame()
         }
     }
 
@@ -88,7 +115,7 @@ struct GameView: View {
             if model.needsNewGameConfirmation {
                 confirmingNewGame = true
             } else {
-                model.newGame()
+                startNewGame()
             }
         } label: {
             Text("New game")
@@ -102,15 +129,23 @@ struct GameView: View {
     }
 
     private var board: some View {
-        BoardView(board: model.game.board)
-            .overlay { messageOverlay }
+        BoardView(
+            board: model.game.board,
+            ghostTiles: model.ghostTiles,
+            mergeTokens: reduceMotion ? [:] : model.mergeTokens
+        )
+            .overlay {
+                messageOverlay
+                    .animation(.easeInOut(duration: 0.25), value: model.showsWinMessage)
+                    .animation(.easeInOut(duration: 0.25), value: model.isGameOver)
+            }
             .accessibilityElement(children: .contain)
             .accessibilityLabel(Text("Board"))
             .accessibilityActions {
-                Button("Move up") { model.move(.up) }
-                Button("Move down") { model.move(.down) }
-                Button("Move left") { model.move(.left) }
-                Button("Move right") { model.move(.right) }
+                Button("Move up") { perform(.up) }
+                Button("Move down") { perform(.down) }
+                Button("Move left") { perform(.left) }
+                Button("Move right") { perform(.right) }
             }
     }
 
@@ -120,14 +155,14 @@ struct GameView: View {
     private var messageOverlay: some View {
         if model.showsWinMessage {
             MessageCard(title: "You reached 2048!") {
-                Button("Keep playing") { model.continuePlaying() }
+                Button("Keep playing") { withAnimation { model.continuePlaying() } }
                     .buttonStyle(PillButtonStyle(prominent: true))
-                Button("New game") { model.newGame() }
+                Button("New game") { startNewGame() }
                     .buttonStyle(PillButtonStyle(prominent: false))
             }
         } else if model.isGameOver {
             MessageCard(title: "Game over") {
-                Button("Try again") { model.newGame() }
+                Button("Try again") { startNewGame() }
                     .buttonStyle(PillButtonStyle(prominent: true))
             }
         }
@@ -142,9 +177,9 @@ struct GameView: View {
                 let dy = value.translation.height
                 guard max(abs(dx), abs(dy)) > 24 else { return }
                 if abs(dx) > abs(dy) {
-                    model.move(dx > 0 ? .right : .left)
+                    perform(dx > 0 ? .right : .left)
                 } else {
-                    model.move(dy > 0 ? .down : .up)
+                    perform(dy > 0 ? .down : .up)
                 }
             }
     }
