@@ -48,6 +48,9 @@ private struct SettingsPopover: View {
                 ForEach(AppearanceMode.allCases) { mode in
                     Button {
                         appearance = mode
+                        // Apply right away: after the first interface style change, the
+                        // App-level `onChange` no longer reliably observes this value.
+                        mode.apply()
                     } label: {
                         HStack(spacing: 12) {
                             Image(systemName: mode.symbolName)
