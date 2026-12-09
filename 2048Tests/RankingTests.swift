@@ -71,4 +71,51 @@ struct RankingTests {
         let ranked = RankingEntry(id: "me", rank: 7, name: "HighHopesGamer", score: 624)
         #expect(RankingSnapshot(top: [], player: ranked).player == ranked)
     }
+
+    @Test("A just-published score replaces the stale one Game Center still returns")
+    func publishedScoreOverridesStaleEntry() {
+        let stale = RankingEntry(id: "me", rank: 1, name: "HighHopesGamer", score: 624)
+        let snapshot = RankingSnapshot(top: [stale], player: stale)
+            .including(playerScore: 728, id: "me", name: "HighHopesGamer", limit: 10)
+        #expect(snapshot.top.map(\.score) == [728])
+        #expect(snapshot.player?.score == 728)
+        #expect(snapshot.player?.rank == 1)
+        #expect(snapshot.worldRecord == 728)
+        #expect(snapshot.playerIsInTop)
+    }
+
+    @Test("A published score moves the player up and the passed players down")
+    func publishedScoreReorders() {
+        let top = [
+            RankingEntry(id: "a", rank: 1, name: "A", score: 900),
+            RankingEntry(id: "b", rank: 2, name: "B", score: 700),
+            RankingEntry(id: "me", rank: 3, name: "Me", score: 600),
+        ]
+        let snapshot = RankingSnapshot(top: top, player: top[2])
+            .including(playerScore: 800, id: "me", name: "Me", limit: 10)
+        #expect(snapshot.top.map(\.id) == ["a", "me", "b"])
+        #expect(snapshot.top.map(\.rank) == [1, 2, 3])
+    }
+
+    @Test("Without any entry yet, the published score appears in the ranking")
+    func publishedScoreWithoutEntry() {
+        let snapshot = RankingSnapshot(top: [], player: nil)
+            .including(playerScore: 624, id: "me", name: "Me", limit: 10)
+        #expect(snapshot.top.map(\.score) == [624])
+        #expect(snapshot.player?.rank == 1)
+    }
+
+    @Test("Below a full top list the rank is unknown, and an older, higher entry wins")
+    func publishedScoreBelowFullTop() {
+        let top = (1...10).map { RankingEntry(id: "p\($0)", rank: $0, name: "P", score: 10_000 - $0) }
+        let below = RankingSnapshot(top: top, player: nil)
+            .including(playerScore: 500, id: "me", name: "Me", limit: 10)
+        #expect(below.top == top)
+        #expect(below.player?.rank == 0)
+
+        let higher = RankingEntry(id: "me", rank: 40, name: "Me", score: 900)
+        let kept = RankingSnapshot(top: top, player: higher)
+            .including(playerScore: 500, id: "me", name: "Me", limit: 10)
+        #expect(kept.player == higher)
+    }
 }

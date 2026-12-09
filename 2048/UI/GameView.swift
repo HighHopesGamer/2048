@@ -50,6 +50,7 @@ struct GameView: View {
         }
         .onAppear { Haptics.prepare() }
         .task {
+            gameCenter.knownPlayerScore = model.publishedScore
             gameCenter.onPlayerScoreLoaded = { [model] score in model.markPublished(score) }
             gameCenter.start()
             #if DEBUG

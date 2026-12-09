@@ -41,6 +41,10 @@ final class GameCenter {
         signIn == .signedIn ? (demoPlayerName ?? GKLocalPlayer.local.displayName) : nil
     }
 
+    /// The highest score this player is known to have published, from this device or loaded earlier.
+    /// Shown in the ranking until Game Center catches up.
+    @ObservationIgnored var knownPlayerScore = 0
+
     /// Called with the player's score already in the ranking, so the app does not offer to publish it again.
     @ObservationIgnored var onPlayerScoreLoaded: ((Int) -> Void)?
 
@@ -109,7 +113,7 @@ final class GameCenter {
                 timeScope: .allTime,
                 range: NSRange(location: 1, length: Self.topCount)
             )
-            let snapshot = RankingSnapshot(top: entries.map(Self.entry), player: local.map(Self.entry))
+            let snapshot = withKnownPlayerScore(RankingSnapshot(top: entries.map(Self.entry), player: local.map(Self.entry)))
             ranking = .loaded(snapshot)
             worldRecord = snapshot.worldRecord
             if let score = snapshot.player?.score {
@@ -126,7 +130,10 @@ final class GameCenter {
         isPublishing = true
         publishFailed = false
         defer { isPublishing = false }
-        if demoPlayerName != nil { return true }
+        if demoPlayerName != nil {
+            showPublished(score)
+            return true
+        }
         do {
             try await GKLeaderboard.submitScore(
                 score,
@@ -134,12 +141,28 @@ final class GameCenter {
                 player: GKLocalPlayer.local,
                 leaderboardIDs: [Self.leaderboardID]
             )
+            showPublished(score)
             await loadRanking()
             return true
         } catch {
             publishFailed = true
             return false
         }
+    }
+
+    /// Shows a just-published score right away, without waiting for Game Center to list it.
+    private func showPublished(_ score: Int) {
+        knownPlayerScore = max(knownPlayerScore, score)
+        if case .loaded(let snapshot) = ranking {
+            ranking = .loaded(withKnownPlayerScore(snapshot))
+            worldRecord = max(worldRecord ?? 0, score)
+        }
+    }
+
+    private func withKnownPlayerScore(_ snapshot: RankingSnapshot) -> RankingSnapshot {
+        let id = demoPlayerName == nil ? GKLocalPlayer.local.gamePlayerID : (snapshot.player?.id ?? "me")
+        let name = demoPlayerName ?? GKLocalPlayer.local.displayName
+        return snapshot.including(playerScore: knownPlayerScore, id: id, name: name, limit: Self.topCount)
     }
 
     private static func entry(_ entry: GKLeaderboard.Entry) -> RankingEntry {

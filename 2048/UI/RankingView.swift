@@ -101,14 +101,18 @@ private struct RankingList: View {
                     .scrollBounceBehavior(.basedOnSize)
             }
 
-            // The player's own place stays pinned below the line, even when the sheet is small.
-            Rectangle()
-                .fill(Theme.inkSecondary.opacity(0.45))
-                .frame(height: 1)
-                .padding(.vertical, 8)
-                .accessibilityHidden(true)
+            // The player's own place stays pinned below the line, even when the sheet is small,
+            // unless it is already one of the top rows.
+            let showsPlayerRow = snapshot.player != nil && !snapshot.playerIsInTop
+            if showsPlayerRow || offer != nil || snapshot.player == nil {
+                Rectangle()
+                    .fill(Theme.inkSecondary.opacity(0.45))
+                    .frame(height: 1)
+                    .padding(.vertical, 8)
+                    .accessibilityHidden(true)
+            }
 
-            if let player = snapshot.player {
+            if showsPlayerRow, let player = snapshot.player {
                 RankingRow(entry: player, isPlayer: true)
             }
             if let offer {
@@ -146,7 +150,7 @@ private struct RankingRow: View {
 
     var body: some View {
         HStack(spacing: 10) {
-            Text(entry.rank, format: .number)
+            Text(entry.rank > 0 ? entry.rank.formatted() : "–")
                 .foregroundStyle(Theme.inkSecondary)
                 .frame(minWidth: 34, alignment: .leading)
             Text(verbatim: entry.name)
