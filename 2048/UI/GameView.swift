@@ -7,6 +7,10 @@ struct GameView: View {
     @State private var showsRanking = false
     @State private var confirmingPublish = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+
+    /// Roomy windows (iPad, wide split view) get larger type and a wider board.
+    private var isRegular: Bool { horizontalSizeClass == .regular }
 
     var body: some View {
         GeometryReader { proxy in
@@ -35,7 +39,9 @@ struct GameView: View {
         }
         .sheet(isPresented: $showsRanking) {
             RankingView(gameCenter: gameCenter)
-                .presentationDetents([.medium, .large])
+                // On iPad a fixed height fits the ten rows plus the player's own row,
+                // instead of a tall, mostly empty card.
+                .presentationDetents(isRegular ? [.height(600)] : [.medium, .large])
                 .presentationBackground { PaperBackground() }
         }
         .onAppear { Haptics.prepare() }
@@ -43,9 +49,13 @@ struct GameView: View {
             gameCenter.onPlayerScoreLoaded = { [model] score in model.markPublished(score) }
             gameCenter.start()
             #if DEBUG
-            if ProcessInfo.processInfo.arguments.contains("-demoRankingSheet") {
+            let arguments = ProcessInfo.processInfo.arguments
+            if arguments.contains("-demoRankingSheet") {
                 try? await Task.sleep(for: .milliseconds(600))
                 showsRanking = true
+            } else if arguments.contains("-demoPublish") {
+                try? await Task.sleep(for: .milliseconds(600))
+                confirmingPublish = true
             }
             #endif
         }
@@ -98,26 +108,42 @@ struct GameView: View {
 
     // MARK: - Layouts
 
-    private var tallLayout: some View {
-        VStack(spacing: 0) {
-            VStack(spacing: 14) {
-                HStack(alignment: .center, spacing: 10) {
-                    title
-                    Spacer()
-                    newGameButton
-                    SettingsButton()
-                }
-                HStack(spacing: 8) { scoreCards }
+    private var tallHeader: some View {
+        VStack(spacing: isRegular ? 20 : 14) {
+            HStack(alignment: .center, spacing: 10) {
+                title
+                Spacer()
+                newGameButton
+                SettingsButton()
             }
-            .padding(.top, 12)
-
-            Spacer(minLength: 24)
-            board
-            Spacer(minLength: 24)
+            HStack(spacing: isRegular ? 14 : 8) { scoreCards }
         }
-        .padding(.horizontal, 20)
-        .frame(maxWidth: 520)
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+
+    @ViewBuilder
+    private var tallLayout: some View {
+        if isRegular {
+            // iPad: header and board form one centered block, so nothing floats far apart.
+            VStack(spacing: 40) {
+                tallHeader
+                board
+            }
+            .dynamicTypeSize(.xxLarge ... .accessibility2)
+            .padding(.horizontal, 32)
+            .frame(maxWidth: 720)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+        } else {
+            VStack(spacing: 0) {
+                tallHeader
+                    .padding(.top, 12)
+                Spacer(minLength: 24)
+                board
+                Spacer(minLength: 24)
+            }
+            .padding(.horizontal, 20)
+            .frame(maxWidth: 520)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+        }
     }
 
     private var wideLayout: some View {
@@ -130,6 +156,8 @@ struct GameView: View {
                     SettingsButton()
                 }
             }
+            .dynamicTypeSize(isRegular ? DynamicTypeSize.xLarge ... .accessibility2 : DynamicTypeSize.xSmall ... .accessibility5)
+            .frame(maxWidth: 460)
             .padding(24)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
 
@@ -145,10 +173,10 @@ struct GameView: View {
     private var title: some View {
         VStack(alignment: .leading, spacing: -2) {
             Text(verbatim: "2048")
-                .font(.system(size: 44, weight: .semibold, design: .rounded))
+                .font(.system(size: isRegular ? 60 : 44, weight: .semibold, design: .rounded))
                 .foregroundStyle(Theme.ink)
             Text(verbatim: "RANKED")
-                .font(.system(size: 13, weight: .medium, design: .rounded))
+                .font(.system(size: isRegular ? 16 : 13, weight: .medium, design: .rounded))
                 .tracking(6)
                 .foregroundStyle(Theme.inkSecondary)
                 .padding(.leading, 3)
@@ -275,7 +303,8 @@ private struct ScoreCard: View {
             HStack(spacing: 3) {
                 if let badge {
                     Image(systemName: badge)
-                        .font(.system(size: 9, weight: .semibold))
+                        .imageScale(.small)
+                        .fontWeight(.semibold)
                 }
                 Text(title)
                     .textCase(.uppercase)

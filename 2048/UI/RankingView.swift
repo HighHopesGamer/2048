@@ -3,6 +3,7 @@ import SwiftUI
 /// The world ranking: the top ten players, a divider, then the player's own place.
 struct RankingView: View {
     let gameCenter: GameCenter
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
@@ -17,8 +18,10 @@ struct RankingView: View {
                     .foregroundStyle(Theme.inkSecondary)
             }
 
+            // In a resizable iPhone sheet the list sticks to the top; an iPad form sheet
+            // fits its height to the content instead.
             content
-                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+                .frame(maxWidth: .infinity, maxHeight: horizontalSizeClass == .regular ? nil : .infinity, alignment: .top)
         }
         .padding(.horizontal, 22)
         .padding(.top, 26)
@@ -75,20 +78,12 @@ private struct RankingList: View {
 
     var body: some View {
         VStack(spacing: 2) {
-            ScrollView {
-                VStack(spacing: 2) {
-                    if snapshot.top.isEmpty {
-                        Text("No scores yet. Publish yours and be the first!")
-                            .font(.system(.body, design: .rounded))
-                            .foregroundStyle(Theme.inkSecondary)
-                            .padding(.vertical, 16)
-                    }
-                    ForEach(snapshot.top) { entry in
-                        RankingRow(entry: entry, isPlayer: snapshot.isPlayer(entry))
-                    }
-                }
+            // Scroll only when the top list does not fit, so the player's row stays right below it.
+            ViewThatFits(in: .vertical) {
+                topRows
+                ScrollView { topRows }
+                    .scrollBounceBehavior(.basedOnSize)
             }
-            .scrollBounceBehavior(.basedOnSize)
 
             // The player's own place stays pinned below the line, even when the sheet is small.
             Rectangle()
@@ -105,6 +100,22 @@ private struct RankingList: View {
                     .foregroundStyle(Theme.inkSecondary)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.horizontal, 10)
+            }
+        }
+    }
+}
+
+extension RankingList {
+    private var topRows: some View {
+        VStack(spacing: 2) {
+            if snapshot.top.isEmpty {
+                Text("No scores yet. Publish yours and be the first!")
+                    .font(.system(.body, design: .rounded))
+                    .foregroundStyle(Theme.inkSecondary)
+                    .padding(.vertical, 16)
+            }
+            ForEach(snapshot.top) { entry in
+                RankingRow(entry: entry, isPlayer: snapshot.isPlayer(entry))
             }
         }
     }

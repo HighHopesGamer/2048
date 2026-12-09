@@ -28,7 +28,7 @@ Strona, wsparcie i polityka prywatności: <https://highhopesgamer.github.io/2048
 
 ## Wymagania
 
-- iPhone z iOS 26.0 lub nowszym (tylko iPhone, tylko pion).
+- iPhone lub iPad z iOS/iPadOS 26.0 lub nowszym (iPhone w pionie, iPad w każdej orientacji).
 - Do budowania: Xcode 27.
 
 ## Budowanie i testy

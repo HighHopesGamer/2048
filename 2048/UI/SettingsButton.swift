@@ -3,15 +3,16 @@ import SwiftUI
 /// Small gear button that opens a translucent settings popover.
 struct SettingsButton: View {
     @State private var isPresented = false
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
 
     var body: some View {
         Button {
             isPresented = true
         } label: {
             Image(systemName: "gearshape")
-                .font(.system(size: 17, weight: .medium))
+                .font(.system(size: horizontalSizeClass == .regular ? 21 : 17, weight: .medium))
                 .foregroundStyle(Theme.ink)
-                .frame(width: 38, height: 38)
+                .frame(width: horizontalSizeClass == .regular ? 46 : 38, height: horizontalSizeClass == .regular ? 46 : 38)
                 .background(Theme.card, in: Circle())
         }
         .buttonStyle(.plain)
@@ -42,7 +43,7 @@ private struct SettingsPopover: View {
                 .font(.system(.caption2, design: .rounded, weight: .medium))
                 .tracking(1)
                 .foregroundStyle(Theme.inkSecondary)
-                .padding(.horizontal, 6)
+                .padding(.horizontal, 10)
 
             VStack(spacing: 2) {
                 ForEach(AppearanceMode.allCases) { mode in
@@ -102,10 +103,14 @@ private struct SettingsPopover: View {
                 .font(.system(.caption2, design: .rounded))
                 .foregroundStyle(Theme.inkSecondary)
                 .fixedSize(horizontal: false, vertical: true)
-                .padding(.horizontal, 6)
+                .padding(.horizontal, 10)
                 .padding(.top, 2)
         }
-        .padding(12)
-        .frame(minWidth: 220)
+        // Generous insets: the popover has large rounded corners, and on small iPhones
+        // tight padding lets text run into its edges.
+        .padding(.horizontal, 16)
+        .padding(.top, 16)
+        .padding(.bottom, 20)
+        .frame(minWidth: 230, maxWidth: 300)
     }
 }

@@ -6,7 +6,7 @@ Rozmawiaj z użytkownikiem (Bartosz) **po polsku**. Kod, nazwy w kodzie i **kome
 
 ## Cel
 
-Minimalistyczna gra na iPhone'a na zasadach klasycznej gry **2048**: pastelowe kolory, proste, lekkie czcionki, nic zbędnego na ekranie. U góry dwie wartości: **aktualny wynik** i **rekord na tym urządzeniu**. Bez reklam, bez kont, bez zbierania danych, całkowicie offline. Aplikacja ma trafić do App Store.
+Minimalistyczna gra na iPhone'a i iPada na zasadach klasycznej gry **2048**: pastelowe kolory, proste, lekkie czcionki, nic zbędnego na ekranie. U góry dwie wartości: **aktualny wynik** i **rekord na tym urządzeniu**. Bez reklam, bez kont, bez zbierania danych, całkowicie offline. Aplikacja ma trafić do App Store.
 
 ## Projekt (stan wyjściowy)
 
@@ -18,8 +18,8 @@ Minimalistyczna gra na iPhone'a na zasadach klasycznej gry **2048**: pastelowe k
 
 - `PRODUCT_BUNDLE_IDENTIFIER`: `com.bartoszholecko.gra2048` (zamiast `devplaceholder…`); widget (jeśli powstanie): `com.bartoszholecko.gra2048.widget`.
 - `IPHONEOS_DEPLOYMENT_TARGET`: `26.0`.
-- Tylko iPhone: `SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"`, `TARGETED_DEVICE_FAMILY = "1"`, `SDKROOT = "iphoneos"`.
-- Tylko pion: `INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait"`.
+- iPhone i iPad: `SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"`, `TARGETED_DEVICE_FAMILY = "1,2"`, `SDKROOT = "iphoneos"`.
+- iPhone tylko pion (`INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait"`), iPad wszystkie cztery orientacje. Na iPadzie (`horizontalSizeClass == .regular`) większe teksty i plansza; w poziomie układ obok siebie.
 - `INFOPLIST_KEY_CFBundleDisplayName`: `2048 Ranked` (nazwa pod ikoną, patrz sekcja *Nazwa*).
 - `INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO`, `INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.puzzle-games"`.
 - `MARKETING_VERSION = 1.0`, `CURRENT_PROJECT_VERSION = 1`.
@@ -69,6 +69,11 @@ Minimalistyczna gra na iPhone'a na zasadach klasycznej gry **2048**: pastelowe k
 - Uprawnienie `com.apple.developer.game-center` w `2048.entitlements`.
 - Kafelki: Wynik / Mój rekord (stuknięcie → publikacja z potwierdzeniem) / Rekord świata (stuknięcie → ranking: top 10, kreska, miejsce gracza). Nazwa gracza to pseudonim Game Center (bez wpisywania, więc bez moderacji treści).
 - Po grze z nowym rekordem karta „Nowy rekord!” proponuje publikację; nigdy nie przerywamy gry w trakcie.
+
+## App Store
+
+- Opisy (EN domyślny, PL) w `marketing/metadata.md`; zrzuty w `marketing/appstore/<język>/{iphone,ipad,iphone-duo}/` (surowe w `marketing/raw/`). Zrzuty robione flagami DEBUG: `-demoPlay`, `-demoHigh`, `-demoRanking`, `-demoRankingSheet`, `-demoPublish`, `-demoSettings`, `-appearanceMode light|dark`.
+- Pop-up ustawień ma szersze marginesy (16 pt) i maks. szerokość 300 pt – na małych iPhone'ach teksty nie mogą dochodzić do brzegów.
 
 ## Pliki publikacyjne (przed wysyłką do App Store)
 
