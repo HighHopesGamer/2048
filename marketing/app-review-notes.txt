@@ -1,30 +1,34 @@
-Thank you for the review. Below is the requested information. A screen recording made on a physical iPhone is attached to this submission.
+Thank you for the review. This version renames the app to "2048 Ranked", adds an optional world leaderboard powered by Apple Game Center, and adds iPad support. A screen recording made on a physical device is attached.
 
-1. SCREEN RECORDING
-Attached (recorded on a physical iPhone running the latest iOS). It starts with launching the app and shows the typical flow: swiping tiles, merging, score and best score, starting a new game, the settings popover (Automatic / Light / Dark appearance, Privacy Policy link), and relaunching the app to show that the game is restored.
-The app has NO account registration, NO login, NO user-generated content and NO paid content or in-app purchases, so none of those flows exist.
+1. WHAT'S NEW IN THIS BUILD
+- New name "2048 Ranked" (the previous "2048 Paper" was never released).
+- Game Center leaderboard "Best score" (ID com.bartoszholecko.gra2048.best). Three cards at the top: SCORE, MY BEST and WORLD BEST.
+- iPad support in all orientations (larger layout, side by side in landscape).
 
-2. PURPOSE AND TARGET AUDIENCE
-2048 Paper is a calm, single-player number puzzle based on the classic rules of 2048 (Gabriele Cirulli's open-source game, MIT license). The player slides numbered tiles on a 4x4 board; equal tiles merge, and the goal is to reach the 2048 tile.
-Target audience: anyone, all ages (rated 4+), who wants a short, relaxing brain-teaser without distractions.
-Problem it solves / value: most 2048 apps on the App Store are full of ads, pop-ups and tracking. 2048 Paper is completely free, with no ads, no in-app purchases, no accounts and no data collection. It works fully offline, has a minimalist paper-like (e-ink inspired) design with light and dark themes, saves the game automatically and keeps a local best score.
+2. HOW TO TEST THE LEADERBOARD
+Game Center is optional. The game works fully without signing in.
+- Tap WORLD BEST: a sheet shows the top 10 players, a divider and your own place. If you are not signed in to Game Center, it offers "Sign in to Game Center" (system Game Center sheet).
+- Tap MY BEST: if your record is not published yet (small arrow badge), the app asks "Publish your record?" and, after "Publish", submits it to Game Center and opens the ranking.
+- After a game ends with a new record, the game-over card offers "Publish record". Nothing is ever sent without the player's confirmation, and the game is never interrupted during play.
+- The player's name shown is the Game Center nickname. There is no text input, no own accounts and no user-generated content.
+Tip: with a sandbox Game Center account, play a few moves, tap MY BEST, then Publish.
 
-3. HOW TO USE THE MAIN FEATURES
-No setup, login or sample files are needed. Launch the app and play:
-- Swipe up/down/left/right anywhere on the screen to move the tiles. Equal tiles merge and add to the score.
-- SCORE and BEST cards at the top show the current score and the best score on this device.
-- "New game" starts a new game (asks for confirmation when a game is in progress).
-- Reaching 2048 shows a message with "Keep playing" / "New game". When no moves are left, "Game over" with "Try again" appears.
-- The gear button opens a small popover to choose Automatic / Light / Dark appearance and open the Privacy Policy.
-- Close and reopen the app: the current game is restored automatically.
-- On iPhone Duo (unfolded) the layout is side by side, so the board does not lie on the fold.
-- VoiceOver users can move tiles with the accessibility actions on the board ("Move up/down/left/right").
+3. PURPOSE AND TARGET AUDIENCE
+A calm single-player number puzzle based on the classic rules of 2048 (Gabriele Cirulli's open-source game, MIT license). Swipe to slide tiles on a 4x4 board; equal tiles merge; the goal is to reach 2048. For all ages (4+). No ads, no in-app purchases, no tracking, no analytics, no own accounts. Paper-like (e-ink inspired) design with light and dark themes; the game is saved automatically.
 
-4. EXTERNAL SERVICES
-None. The app does not use any external services, servers, SDKs, analytics, advertising, authentication, payment or AI services. It makes no network requests. The only link is the Privacy Policy, opened in Safari: https://highhopesgamer.github.io/2048/privacy.html
+4. MAIN FEATURES
+- Swipe in any direction to move the tiles. "New game" starts over (asks for confirmation during a game).
+- Reaching 2048 shows "Keep playing" / "New game"; with no moves left, "Game over" with "Try again".
+- The gear button opens a popover: Automatic / Light / Dark appearance and the Privacy Policy link.
+- Close and reopen the app: the game is restored.
+- iPhone Duo (unfolded) and iPad landscape: side-by-side layout.
+- VoiceOver: tiles can be moved with accessibility actions on the board.
 
-5. REGIONAL DIFFERENCES
-None. The app works identically in all regions. The only difference is the interface language (English or Polish), selected automatically from the system language.
+5. EXTERNAL SERVICES
+Only Apple Game Center (GameKit), used for sign-in, loading the leaderboard and submitting a score the player chose to publish. No other servers, SDKs, analytics, advertising, payment or AI services. Privacy Policy: https://highhopesgamer.github.io/2048/privacy.html
 
-6. REGULATED INDUSTRY / THIRD-PARTY MATERIAL
-Not applicable. The app is not in a regulated industry. It contains no third-party protected material: all code, graphics and the icon were created by the developer. The game rules are based on the open-source game 2048 by Gabriele Cirulli (MIT license); this is credited in the app's settings popover and on the support page: https://highhopesgamer.github.io/2048/support.html
+6. REGIONAL DIFFERENCES
+None. Interface in English or Polish, chosen from the system language.
+
+7. THIRD-PARTY MATERIAL
+All code, graphics and the icon were created by the developer. Game rules based on 2048 by Gabriele Cirulli (MIT license), credited on the support page: https://highhopesgamer.github.io/2048/support.html
