@@ -2,7 +2,10 @@ import SwiftUI
 
 struct GameView: View {
     @State private var model = GameViewModel.launchModel()
+    @State private var gameCenter = GameCenter()
     @State private var confirmingNewGame = false
+    @State private var showsRanking = false
+    @State private var confirmingPublish = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
@@ -23,7 +26,29 @@ struct GameView: View {
         } message: {
             Text("Your current score will be lost.")
         }
+        .alert("Publish your record?", isPresented: $confirmingPublish) {
+            Button("Publish") { publishRecord() }
+            Button("Not now", role: .cancel) {}
+        } message: {
+            Text("Your record of \(model.bestScore) points will appear in the world ranking as \(gameCenter.playerName ?? "")."
+            )
+        }
+        .sheet(isPresented: $showsRanking) {
+            RankingView(gameCenter: gameCenter)
+                .presentationDetents([.medium, .large])
+                .presentationBackground { PaperBackground() }
+        }
         .onAppear { Haptics.prepare() }
+        .task {
+            gameCenter.onPlayerScoreLoaded = { [model] score in model.markPublished(score) }
+            gameCenter.start()
+            #if DEBUG
+            if ProcessInfo.processInfo.arguments.contains("-demoRankingSheet") {
+                try? await Task.sleep(for: .milliseconds(600))
+                showsRanking = true
+            }
+            #endif
+        }
         .task(id: model.moveCount) {
             // Drop the absorbed tiles once they have slid into their merge target.
             guard !model.ghostTiles.isEmpty else { return }
@@ -45,6 +70,26 @@ struct GameView: View {
         }
     }
 
+    /// "My best" was tapped: offer to publish a new record, otherwise show the ranking.
+    private func offerPublishing() {
+        if model.hasUnpublishedRecord, gameCenter.signIn == .signedIn {
+            confirmingPublish = true
+        } else {
+            showsRanking = true
+        }
+    }
+
+    private func publishRecord() {
+        let score = model.bestScore
+        Task {
+            if await gameCenter.publish(score) {
+                model.markPublished(score)
+                Haptics.success()
+                showsRanking = true
+            }
+        }
+    }
+
     private func startNewGame() {
         withAnimation(reduceMotion ? nil : .easeOut(duration: 0.15)) {
             model.newGame()
@@ -59,13 +104,10 @@ struct GameView: View {
                 HStack(alignment: .center, spacing: 10) {
                     title
                     Spacer()
-                    scoreCards
-                }
-                HStack(spacing: 10) {
-                    Spacer()
                     newGameButton
                     SettingsButton()
                 }
+                HStack(spacing: 8) { scoreCards }
             }
             .padding(.top, 12)
 
@@ -99,20 +141,20 @@ struct GameView: View {
 
     // MARK: - Pieces
 
-    /// App title: a large "2048" with a small, letter-spaced "PAPER" underneath.
+    /// App title: a large "2048" with a small, letter-spaced "RANKED" underneath.
     private var title: some View {
         VStack(alignment: .leading, spacing: -2) {
             Text(verbatim: "2048")
                 .font(.system(size: 44, weight: .semibold, design: .rounded))
                 .foregroundStyle(Theme.ink)
-            Text(verbatim: "PAPER")
+            Text(verbatim: "RANKED")
                 .font(.system(size: 13, weight: .medium, design: .rounded))
                 .tracking(6)
                 .foregroundStyle(Theme.inkSecondary)
                 .padding(.leading, 3)
         }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text(verbatim: "2048 Paper"))
+        .accessibilityLabel(Text(verbatim: "2048 Ranked"))
         .accessibilityAddTraits(.isHeader)
     }
 
@@ -120,8 +162,18 @@ struct GameView: View {
     private var scoreCards: some View {
         ScoreCard(title: "Score", value: model.score)
             .accessibilityLabel(Text("Score \(model.score)"))
-        ScoreCard(title: "Best", value: model.bestScore)
-            .accessibilityLabel(Text("Best \(model.bestScore)"))
+        Button(action: offerPublishing) {
+            ScoreCard(title: "My best", value: model.bestScore, badge: model.hasUnpublishedRecord ? "arrow.up.circle" : nil)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(Text("My best \(model.bestScore)"))
+        .accessibilityHint(Text("Publishes your record to the world ranking"))
+        Button { showsRanking = true } label: {
+            ScoreCard(title: "World best", value: gameCenter.worldRecord, badge: "globe")
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(gameCenter.worldRecord.map { Text("World best \($0)") } ?? Text("World best"))
+        .accessibilityHint(Text("Shows the world ranking"))
     }
 
     private var newGameButton: some View {
@@ -152,6 +204,7 @@ struct GameView: View {
                 messageOverlay
                     .animation(.easeInOut(duration: 0.25), value: model.showsWinMessage)
                     .animation(.easeInOut(duration: 0.25), value: model.isGameOver)
+                    .animation(.easeInOut(duration: 0.25), value: model.hasUnpublishedRecord)
             }
             .accessibilityElement(children: .contain)
             .accessibilityLabel(Text("Board"))
@@ -170,14 +223,23 @@ struct GameView: View {
         if model.showsWinMessage {
             MessageCard(title: "You reached 2048!") {
                 Button("Keep playing") { withAnimation { model.continuePlaying() } }
-                    .buttonStyle(PillButtonStyle(prominent: true))
+                    .buttonStyle(CapsuleButtonStyle(prominent: true))
                 Button("New game") { startNewGame() }
-                    .buttonStyle(PillButtonStyle(prominent: false))
+                    .buttonStyle(CapsuleButtonStyle(prominent: false))
+            }
+        } else if model.isGameOver, model.setNewRecord, model.hasUnpublishedRecord {
+            MessageCard(title: "New record!") {
+                Button("Publish record") {
+                    if gameCenter.signIn == .signedIn { confirmingPublish = true } else { showsRanking = true }
+                }
+                .buttonStyle(CapsuleButtonStyle(prominent: true))
+                Button("Try again") { startNewGame() }
+                    .buttonStyle(CapsuleButtonStyle(prominent: false))
             }
         } else if model.isGameOver {
             MessageCard(title: "Game over") {
                 Button("Try again") { startNewGame() }
-                    .buttonStyle(PillButtonStyle(prominent: true))
+                    .buttonStyle(CapsuleButtonStyle(prominent: true))
             }
         }
     }
@@ -203,24 +265,43 @@ struct GameView: View {
 
 private struct ScoreCard: View {
     let title: LocalizedStringKey
-    let value: Int
+    /// `nil` shows a dash, e.g. before the world ranking has loaded.
+    let value: Int?
+    /// Optional SF Symbol before the title, marking a card that can be tapped.
+    var badge: String? = nil
 
     var body: some View {
         VStack(spacing: 1) {
-            Text(title)
-                .textCase(.uppercase)
-                .font(.system(.caption2, design: .rounded, weight: .medium))
-                .tracking(1)
-                .foregroundStyle(Theme.inkSecondary)
-            Text(value, format: .number)
-                .font(.system(.title3, design: .rounded, weight: .semibold))
-                .monospacedDigit()
-                .foregroundStyle(Theme.ink)
-                .lineLimit(1)
-                .minimumScaleFactor(0.6)
-                .contentTransition(.numericText(value: Double(value)))
+            HStack(spacing: 3) {
+                if let badge {
+                    Image(systemName: badge)
+                        .font(.system(size: 9, weight: .semibold))
+                }
+                Text(title)
+                    .textCase(.uppercase)
+                    .tracking(1)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.6)
+                    .allowsTightening(true)
+            }
+            .font(.system(.caption2, design: .rounded, weight: .medium))
+            .foregroundStyle(Theme.inkSecondary)
+            Group {
+                if let value {
+                    Text(value, format: .number)
+                        .contentTransition(.numericText(value: Double(value)))
+                } else {
+                    Text(verbatim: "–")
+                }
+            }
+            .font(.system(.title3, design: .rounded, weight: .semibold))
+            .monospacedDigit()
+            .foregroundStyle(Theme.ink)
+            .lineLimit(1)
+            .minimumScaleFactor(0.6)
         }
-        .frame(minWidth: 76)
+        .frame(maxWidth: .infinity)
+
         .padding(.horizontal, 10)
         .padding(.vertical, 7)
         .background(Theme.card, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
@@ -246,21 +327,6 @@ private struct MessageCard<Buttons: View>: View {
             .padding(24)
         }
         .transition(.opacity)
-    }
-}
-
-private struct PillButtonStyle: ButtonStyle {
-    let prominent: Bool
-
-    func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .font(.system(.body, design: .rounded, weight: .semibold))
-            .frame(minWidth: 160)
-            .padding(.vertical, 11)
-            .padding(.horizontal, 20)
-            .background(prominent ? Theme.ink : Theme.card, in: Capsule())
-            .foregroundStyle(prominent ? Theme.paper : Theme.ink)
-            .opacity(configuration.isPressed ? 0.7 : 1)
     }
 }
 

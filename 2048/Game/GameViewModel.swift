@@ -6,6 +6,10 @@ import Observation
 final class GameViewModel {
     private(set) var game: GameModel
     private(set) var bestScore: Int
+    /// The highest score already published to the world ranking.
+    private(set) var publishedScore: Int
+    /// The best score when the current game started, to tell whether this game set a new record.
+    private(set) var bestAtGameStart: Int
     /// Tiles absorbed by the latest merges. The view keeps drawing them briefly
     /// so they can slide into their target before disappearing.
     private(set) var ghostTiles: [ConsumedTile] = []
@@ -24,12 +28,29 @@ final class GameViewModel {
         let game = store.loadGame() ?? GameModel(using: &generator)
         self.game = game
         self.bestScore = max(store.bestScore, game.score)
+        self.publishedScore = store.publishedScore
+        self.bestAtGameStart = store.bestScore
         store.save(game)
     }
 
     var score: Int { game.score }
     var isGameOver: Bool { game.isGameOver }
     var showsWinMessage: Bool { game.showsWinMessage }
+
+    /// Whether the best score is higher than what the world ranking already has.
+    var hasUnpublishedRecord: Bool {
+        PublishPolicy.needsPublishing(best: bestScore, published: publishedScore)
+    }
+
+    /// Whether the current game beat the record the player had when it started.
+    var setNewRecord: Bool { game.score > bestAtGameStart && game.score == bestScore }
+
+    /// Remembers that `score` is now in the world ranking.
+    func markPublished(_ score: Int) {
+        guard score > publishedScore else { return }
+        publishedScore = score
+        store.publishedScore = score
+    }
 
     /// Whether starting a new game would throw away progress worth confirming.
     var needsNewGameConfirmation: Bool { game.score > 0 && !game.isGameOver }
@@ -61,6 +82,7 @@ final class GameViewModel {
 
     func newGame() {
         game = GameModel(using: &generator)
+        bestAtGameStart = bestScore
         ghostTiles = []
         mergeTokens = [:]
         store.save(game)

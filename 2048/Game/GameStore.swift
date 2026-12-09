@@ -5,6 +5,7 @@ nonisolated struct GameStore: @unchecked Sendable {
     private enum Key {
         static let bestScore = "bestScore"
         static let savedGame = "savedGame"
+        static let publishedScore = "publishedScore"
     }
 
     let defaults: UserDefaults
@@ -16,6 +17,12 @@ nonisolated struct GameStore: @unchecked Sendable {
     var bestScore: Int {
         get { defaults.integer(forKey: Key.bestScore) }
         nonmutating set { defaults.set(newValue, forKey: Key.bestScore) }
+    }
+
+    /// The highest score already published to the world ranking.
+    var publishedScore: Int {
+        get { defaults.integer(forKey: Key.publishedScore) }
+        nonmutating set { defaults.set(newValue, forKey: Key.publishedScore) }
     }
 
     func loadGame() -> GameModel? {

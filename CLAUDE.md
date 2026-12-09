@@ -20,7 +20,7 @@ Minimalistyczna gra na iPhone'a na zasadach klasycznej gry **2048**: pastelowe k
 - `IPHONEOS_DEPLOYMENT_TARGET`: `26.0`.
 - Tylko iPhone: `SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"`, `TARGETED_DEVICE_FAMILY = "1"`, `SDKROOT = "iphoneos"`.
 - Tylko pion: `INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait"`.
-- `INFOPLIST_KEY_CFBundleDisplayName`: `2048 Paper` (nazwa pod ikoną, patrz sekcja *Nazwa*).
+- `INFOPLIST_KEY_CFBundleDisplayName`: `2048 Ranked` (nazwa pod ikoną, patrz sekcja *Nazwa*).
 - `INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO`, `INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.puzzle-games"`.
 - `MARKETING_VERSION = 1.0`, `CURRENT_PROJECT_VERSION = 1`.
 - Podpisywanie automatyczne, Team użytkownika (płatne konto Apple Developer) – Team ustawia użytkownik w Xcode, nie zmieniaj `DEVELOPMENT_TEAM`, jeśli już jest ustawiony.
@@ -63,6 +63,13 @@ Minimalistyczna gra na iPhone'a na zasadach klasycznej gry **2048**: pastelowe k
 - **iPhone Duo (składany):** na szerokim ekranie (szerokość > 1,2 × wysokość) układ obok siebie – tytuł, wynik i przycisk na lewej połowie, plansza na prawej, żeby nie leżała na zgięciu. Na zewnętrznym ekranie zwykły układ pionowy. Sprawdzaj w symulatorze `iPhone Duo` w stanach zamkniętym, półotwartym i otwartym.
 - Dostępność: Dynamic Type dla tekstów poza kafelkami, etykiety VoiceOver (np. „Wynik 1234”), wystarczający kontrast w obu trybach.
 
+## Światowy ranking (Game Center)
+
+- Ranking prowadzi Game Center (bez własnego serwera). Tablica w App Store Connect: ID `com.bartoszholecko.gra2048.best`, wyższy wynik lepszy, zakres 0–4 000 000. Nie zmieniaj tego ID.
+- Uprawnienie `com.apple.developer.game-center` w `2048.entitlements`.
+- Kafelki: Wynik / Mój rekord (stuknięcie → publikacja z potwierdzeniem) / Rekord świata (stuknięcie → ranking: top 10, kreska, miejsce gracza). Nazwa gracza to pseudonim Game Center (bez wpisywania, więc bez moderacji treści).
+- Po grze z nowym rekordem karta „Nowy rekord!” proponuje publikację; nigdy nie przerywamy gry w trakcie.
+
 ## Pliki publikacyjne (przed wysyłką do App Store)
 
 - `docs/` z polityką prywatności (`privacy.html`) i stroną wsparcia (`support.html`) – PL + EN, publikowane przez GitHub Pages (repozytorium publiczne, Pages z gałęzi `main`, folder `/docs`). Adres: `https://highhopesgamer.github.io/2048/` (repozytorium `HighHopesGamer/2048`; przy innej nazwie zmień `AppLinks.website` i linki w `docs/` oraz README).
@@ -71,7 +78,7 @@ Minimalistyczna gra na iPhone'a na zasadach klasycznej gry **2048**: pastelowe k
 
 ## Nazwa – uwaga na App Store
 
-**Ustalona nazwa w App Store: „2048 Paper”** (pod ikoną i w tytule aplikacji: `2048 Paper`; na samej ikonie tylko „2048”), podtytuł z informacją o braku reklam: EN „No ads. Calm number puzzle”, PL „Bez reklam. Spokojna zagadka”. Nazwa „2048 (No Ads)” była już zajęta w App Store. Rekord w App Store Connect: Apple ID 6843111267.
+**Ustalona nazwa w App Store: „2048 Ranked”** (od wersji z rankingiem; wcześniej „2048 Paper”, wersja 1.0 z tą nazwą nie została opublikowana). Pod ikoną i w tytule aplikacji: `2048 Ranked`, na samej ikonie tylko „2048”, podtytuł z informacją o braku reklam: EN „No ads. Calm number puzzle”, PL „Bez reklam. Spokojna zagadka”. Nazwa „2048 (No Ads)” była już zajęta w App Store. Rekord w App Store Connect: Apple ID 6843111267.
 
 App Store ma bardzo dużo klonów 2048, a Apple odrzuca kopie bez wyróżnika (wytyczna 4.3 „Spam”). Nazwa w App Store nie może brzmieć po prostu „2048”. Zaproponuj użytkownikowi kilka krótkich, minimalistycznych nazw z wyróżnikiem; wyróżnikami aplikacji są: minimalistyczny pastelowy wygląd, tryb ciemny z wyborem, brak reklam, działanie offline, zapis gry.
 

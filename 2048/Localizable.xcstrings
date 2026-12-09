@@ -31,26 +31,6 @@
         }
       }
     },
-    "Best": {
-      "localizations": {
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Rekord"
-          }
-        }
-      }
-    },
-    "Best %lld": {
-      "localizations": {
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Rekord %lld"
-          }
-        }
-      }
-    },
     "Board": {
       "localizations": {
         "pl": {
@@ -61,12 +41,43 @@
         }
       }
     },
+    "Couldn't load the ranking. Check your connection and try again.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie udało się wczytać rankingu. Sprawdź połączenie i spróbuj ponownie."
+          }
+        }
+      }
+    },
     "Dark": {
       "localizations": {
         "pl": {
           "stringUnit": {
             "state": "translated",
             "value": "Ciemny"
+          }
+        }
+      }
+    },
+    "Game Center": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Game Center"
+          }
+        }
+      },
+      "shouldTranslate": false
+    },
+    "Game Center isn't available right now. Make sure you're online and signed in under Settings › Game Center.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Game Center jest teraz niedostępne. Sprawdź połączenie z internetem i czy jesteś zalogowany w Ustawieniach › Game Center."
           }
         }
       }
@@ -141,6 +152,26 @@
         }
       }
     },
+    "My best": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mój rekord"
+          }
+        }
+      }
+    },
+    "My best %lld": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mój rekord %lld"
+          }
+        }
+      }
+    },
     "New game": {
       "localizations": {
         "pl": {
@@ -151,12 +182,102 @@
         }
       }
     },
+    "New record!": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nowy rekord!"
+          }
+        }
+      }
+    },
+    "No scores yet. Publish yours and be the first!": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie ma jeszcze wyników. Opublikuj swój i bądź pierwszy!"
+          }
+        }
+      }
+    },
+    "Not now": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie teraz"
+          }
+        }
+      }
+    },
+    "Place %lld, %@, %lld points": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Miejsce %1$lld, %2$@, wynik %3$lld"
+          }
+        }
+      }
+    },
     "Privacy Policy": {
       "localizations": {
         "pl": {
           "stringUnit": {
             "state": "translated",
             "value": "Polityka prywatności"
+          }
+        }
+      }
+    },
+    "Publish": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opublikuj"
+          }
+        }
+      }
+    },
+    "Publish record": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opublikuj rekord"
+          }
+        }
+      }
+    },
+    "Publish your record?": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opublikować rekord?"
+          }
+        }
+      }
+    },
+    "Publishes your record to the world ranking": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Publikuje Twój rekord w światowym rankingu"
+          }
+        }
+      }
+    },
+    "Retry": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spróbuj ponownie"
           }
         }
       }
@@ -191,6 +312,36 @@
         }
       }
     },
+    "Shows the world ranking": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pokazuje światowy ranking"
+          }
+        }
+      }
+    },
+    "Sign in to Game Center": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zaloguj się do Game Center"
+          }
+        }
+      }
+    },
+    "Sign in to Game Center to see the world ranking and publish your record.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zaloguj się do Game Center, żeby zobaczyć światowy ranking i opublikować swój rekord."
+          }
+        }
+      }
+    },
     "Start a new game?": {
       "localizations": {
         "pl": {
@@ -211,6 +362,36 @@
         }
       }
     },
+    "World best": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rekord świata"
+          }
+        }
+      }
+    },
+    "World best %lld": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rekord świata %lld"
+          }
+        }
+      }
+    },
+    "World ranking": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Światowy ranking"
+          }
+        }
+      }
+    },
     "You reached 2048!": {
       "localizations": {
         "pl": {
@@ -227,6 +408,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bieżący wynik zostanie utracony."
+          }
+        }
+      }
+    },
+    "Your record isn't in the ranking yet. Tap “My best” to publish it.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twojego rekordu nie ma jeszcze w rankingu. Stuknij „Mój rekord”, żeby go opublikować."
+          }
+        }
+      }
+    },
+    "Your record of %lld points will appear in the world ranking as %@.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twój rekord (%1$lld pkt) pojawi się w światowym rankingu jako %2$@."
           }
         }
       }

@@ -14,6 +14,11 @@ enum Haptics {
         medium.prepare()
     }
 
+    /// A short confirmation, e.g. after a record was published.
+    static func success() {
+        notification.notificationOccurred(.success)
+    }
+
     static func play(for outcome: MoveOutcome) {
         if outcome.justWon {
             notification.notificationOccurred(.success)

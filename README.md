@@ -1,6 +1,6 @@
-# 2048 Paper
+# 2048 Ranked
 
-Minimalistyczna gra 2048 na iPhone'a, wzorowana na papierze i kolorowych czytnikach e-ink: stonowane pastelowe kolory, lekkie zaokrąglone czcionki i nic zbędnego na ekranie. Bez reklam, bez kont, bez zbierania danych, działa całkowicie offline.
+Minimalistyczna gra 2048 na iPhone'a, wzorowana na papierze i kolorowych czytnikach e-ink: stonowane pastelowe kolory, lekkie zaokrąglone czcionki i nic zbędnego na ekranie. Światowy ranking w Game Center od Apple. Bez reklam, bez własnych kont i serwerów, bez zbierania danych; gra działa offline.
 
 Strona, wsparcie i polityka prywatności: <https://highhopesgamer.github.io/2048/>
 
@@ -17,7 +17,8 @@ Strona, wsparcie i polityka prywatności: <https://highhopesgamer.github.io/2048
 
 ## Funkcje
 
-- Wynik i rekord na tym urządzeniu, automatyczny zapis rozgrywki.
+- Trzy kafelki: wynik, mój rekord i rekord świata; automatyczny zapis rozgrywki.
+- Światowy ranking (Game Center): pierwsza dziesiątka, kreska i miejsce gracza. Stuknięcie „Mój rekord” albo nowy rekord na koniec gry proponuje publikację wyniku (po potwierdzeniu, pod pseudonimem Game Center).
 - Paleta e-ink: od zieleni (2, 4) przez żółć, ochrę i brzoskwinię po czerwień, śliwkę, fiolet (2048), indygo (4096) i czarny kafelek od 8192.
 - Tryb Automatyczny / Jasny / Ciemny wybierany w pop-upie pod zębatką.
 - Płynne animacje przesuwania i łączenia, haptyka; respektuje „Ogranicz ruch”.
@@ -37,7 +38,7 @@ xcodebuild -project 2048.xcodeproj -scheme 2048 -destination 'platform=iOS Simul
 xcodebuild -project 2048.xcodeproj -scheme 2048 -destination 'platform=iOS Simulator,name=iPhone 18 Pro Max' test
 ```
 
-W konfiguracji Debug można uruchomić gotowe plansze demonstracyjne argumentami `-demoBoard`, `-demoWin` lub `-demoOver`.
+W konfiguracji Debug można uruchomić gotowe plansze demonstracyjne argumentami `-demoBoard`, `-demoPlay`, `-demoHigh`, `-demoWin` lub `-demoOver`; `-demoRanking` wypełnia ranking przykładowymi graczami, a `-demoRankingSheet` od razu go otwiera.
 
 ## Struktura projektu
 
