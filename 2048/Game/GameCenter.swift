@@ -33,6 +33,8 @@ final class GameCenter {
     /// The best score in the world, kept after the first successful load.
     private(set) var worldRecord: Int?
     private(set) var isPublishing = false
+    /// Whether the last attempt to publish failed, so the ranking can say so.
+    private(set) var publishFailed = false
 
     /// The player's Game Center nickname, shown next to "publish".
     var playerName: String? {
@@ -122,6 +124,7 @@ final class GameCenter {
     func publish(_ score: Int) async -> Bool {
         guard signIn == .signedIn, !isPublishing else { return false }
         isPublishing = true
+        publishFailed = false
         defer { isPublishing = false }
         if demoPlayerName != nil { return true }
         do {
@@ -134,6 +137,7 @@ final class GameCenter {
             await loadRanking()
             return true
         } catch {
+            publishFailed = true
             return false
         }
     }

@@ -14,6 +14,13 @@ nonisolated struct RankingSnapshot: Equatable, Sendable {
     /// The local player's entry, or `nil` if they have not published a score yet.
     var player: RankingEntry?
 
+    /// Game Center returns an entry for the local player even before they publish anything,
+    /// with rank 0 and score 0. Such an entry is not a place in the ranking, so it is dropped.
+    init(top: [RankingEntry], player: RankingEntry?) {
+        self.top = top
+        self.player = player.flatMap { $0.rank > 0 ? $0 : nil }
+    }
+
     /// The best score in the world, if anyone has published one.
     var worldRecord: Int? { top.first?.score }
 

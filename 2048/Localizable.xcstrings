@@ -412,22 +412,52 @@
         }
       }
     },
-    "Your record isn't in the ranking yet. Tap “My best” to publish it.": {
-      "localizations": {
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Twojego rekordu nie ma jeszcze w rankingu. Stuknij „Mój rekord”, żeby go opublikować."
-          }
-        }
-      }
-    },
     "Your record of %lld points will appear in the world ranking as %@.": {
       "localizations": {
         "pl": {
           "stringUnit": {
             "state": "translated",
             "value": "Twój rekord (%1$lld pkt) pojawi się w światowym rankingu jako %2$@."
+          }
+        }
+      }
+    },
+    "Set a record to appear in the ranking.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ustanów rekord, żeby trafić do rankingu."
+          }
+        }
+      }
+    },
+    "Your record, %lld, isn't in the ranking yet.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twojego rekordu (%lld) nie ma jeszcze w rankingu."
+          }
+        }
+      }
+    },
+    "It will appear as %@.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pojawi się jako %@."
+          }
+        }
+      }
+    },
+    "Couldn't publish your record. Check your connection and try again.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie udało się opublikować rekordu. Sprawdź połączenie i spróbuj ponownie."
           }
         }
       }

@@ -38,7 +38,11 @@ struct GameView: View {
             )
         }
         .sheet(isPresented: $showsRanking) {
-            RankingView(gameCenter: gameCenter)
+            RankingView(
+                gameCenter: gameCenter,
+                unpublishedRecord: model.hasUnpublishedRecord ? model.bestScore : nil,
+                publish: publishRecord
+            )
                 // On iPad a fixed height fits the ten rows plus the player's own row,
                 // instead of a tall, mostly empty card.
                 .presentationDetents(isRegular ? [.height(600)] : [.medium, .large])

@@ -62,4 +62,13 @@ struct RankingTests {
         model.newGame()
         #expect(!model.setNewRecord)
     }
+
+    @Test("An unranked player entry (rank 0, before publishing) is not shown as a place")
+    func unrankedPlayerIsDropped() {
+        let unranked = RankingEntry(id: "me", rank: 0, name: "HighHopesGamer", score: 0)
+        #expect(RankingSnapshot(top: [], player: unranked).player == nil)
+
+        let ranked = RankingEntry(id: "me", rank: 7, name: "HighHopesGamer", score: 624)
+        #expect(RankingSnapshot(top: [], player: ranked).player == ranked)
+    }
 }

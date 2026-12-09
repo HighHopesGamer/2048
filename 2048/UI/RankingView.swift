@@ -3,6 +3,9 @@ import SwiftUI
 /// The world ranking: the top ten players, a divider, then the player's own place.
 struct RankingView: View {
     let gameCenter: GameCenter
+    /// The player's record that is not in the ranking yet, or `nil` when there is nothing to publish.
+    let unpublishedRecord: Int?
+    let publish: () -> Void
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
 
     var body: some View {
@@ -68,13 +71,26 @@ struct RankingView: View {
             .frame(maxWidth: .infinity)
             .padding(.top, 24)
         case .loaded(let snapshot):
-            RankingList(snapshot: snapshot)
+            RankingList(
+                snapshot: snapshot,
+                offer: unpublishedRecord.map { score in
+                    PublishPrompt(
+                        score: score,
+                        playerName: gameCenter.playerName ?? "",
+                        isPublishing: gameCenter.isPublishing,
+                        failed: gameCenter.publishFailed,
+                        publish: publish
+                    )
+                }
+            )
         }
     }
 }
 
 private struct RankingList: View {
     let snapshot: RankingSnapshot
+    /// Shown below the line when the player has a record to publish.
+    let offer: PublishPrompt?
 
     var body: some View {
         VStack(spacing: 2) {
@@ -94,8 +110,11 @@ private struct RankingList: View {
 
             if let player = snapshot.player {
                 RankingRow(entry: player, isPlayer: true)
-            } else {
-                Text("Your record isn't in the ranking yet. Tap “My best” to publish it.")
+            }
+            if let offer {
+                offer
+            } else if snapshot.player == nil {
+                Text("Set a record to appear in the ranking.")
                     .font(.system(.subheadline, design: .rounded))
                     .foregroundStyle(Theme.inkSecondary)
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -148,6 +167,38 @@ private struct RankingRow: View {
         )
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text("Place \(entry.rank), \(entry.name), \(entry.score) points"))
+    }
+}
+
+/// Offers to publish a record that is not in the ranking yet. Tapping the button is the confirmation.
+private struct PublishPrompt: View {
+    let score: Int
+    let playerName: String
+    let isPublishing: Bool
+    let failed: Bool
+    let publish: () -> Void
+
+    var body: some View {
+        VStack(spacing: 12) {
+            Text("Your record, \(score), isn't in the ranking yet.")
+                .font(.system(.body, design: .rounded))
+                .foregroundStyle(Theme.ink)
+            Button(action: publish) {
+                ZStack {
+                    Text("Publish record").opacity(isPublishing ? 0 : 1)
+                    if isPublishing { ProgressView().tint(Theme.paper) }
+                }
+            }
+            .buttonStyle(CapsuleButtonStyle(prominent: true))
+            .disabled(isPublishing)
+            Text(failed ? "Couldn't publish your record. Check your connection and try again." : "It will appear as \(playerName).")
+                .font(.system(.caption, design: .rounded))
+                .foregroundStyle(Theme.inkSecondary)
+        }
+        .multilineTextAlignment(.center)
+        .fixedSize(horizontal: false, vertical: true)
+        .frame(maxWidth: .infinity)
+        .padding(.top, 10)
     }
 }
 
